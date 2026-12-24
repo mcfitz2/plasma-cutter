@@ -1,0 +1,171 @@
+# FluidNC v4.0.3 configuration for the fold-away plasma cutter.
+# Board: Bart Dring's 6-Pack CNC controller (not the external-driver version).
+#
+# NOT YET RUN ON THE MACHINE. The pin numbers come from the 6-pack documentation
+# and the design doc. Lines marked CHECK are assumptions to confirm on the real
+# parts; firmware/README.md says how.
+#
+# Comments need their own line: FluidNC reads one after a value as part of the value.
+#
+# Wi-Fi details never go in this file. FluidNC keeps them in the ESP32's own
+# settings ($Sta/SSID and $Sta/Password), so they stay out of the repository.
+name: Fold-away plasma cutter
+board: 6-Pack
+
+start:
+  # Every E-stop cuts power to the board, so the position is lost each time.
+  must_home: true
+  deactivate_parking: false
+  check_limits: false
+
+stepping:
+  engine: I2S_STREAM
+  # 255 = motors always on. The Z belt cannot hold the torch up without power.
+  idle_ms: 255
+  pulse_us: 4
+  dir_delay_us: 1
+  disable_delay_us: 0
+
+i2so:
+  bck_pin: gpio.22
+  data_pin: gpio.21
+  ws_pin: gpio.17
+
+spi:
+  miso_pin: gpio.19
+  mosi_pin: gpio.23
+  sck_pin: gpio.18
+
+# Run jobs from the SD card, not over USB: arc noise can drop a USB link mid-cut.
+sdcard:
+  cs_pin: gpio.5
+  card_detect_pin: NO_PIN
+
+# Steps per mm assume 1.8 degree motors and DRV8825 drivers. The 6-pack ties MS1
+# and MS2 high, and naming ms3_pin sets MS3 high: 1/32 step on a DRV8825.
+#   X, Y: 200 x 32 / 60 mm (20-tooth GT3 pulley) = 106.6667
+#   Z:    200 x 32 / 40 mm (20-tooth GT2 pulley) = 160
+# CHECK the driver type. An A4988 gives 1/16: use 53.3333 and 80.
+axes:
+  shared_stepper_disable_pin: NO_PIN
+  homing_runs: 2
+
+  # X: driver socket 1. Homes to the right end. X0 is 5 mm from the left hard
+  # stop, X768 is where it rests after homing.
+  x:
+    steps_per_mm: 106.6667
+    max_rate_mm_per_min: 10000
+    acceleration_mm_per_sec2: 500
+    max_travel_mm: 768
+    soft_limits: true
+    homing:
+      cycle: 1
+      positive_direction: true
+      mpos_mm: 768
+      seek_mm_per_min: 1500
+      feed_mm_per_min: 100
+      settle_ms: 250
+      seek_scaler: 1.1
+      feed_scaler: 1.1
+    motor0:
+      # Input module 1, channel 1. Normally closed, so a broken wire reads as a trip.
+      limit_pos_pin: gpio.33:low
+      # Off: soft limits do this job, and arc noise could trip a hard limit mid-cut.
+      hard_limits: false
+      pulloff_mm: 3
+      stepstick:
+        step_pin: i2so.2
+        # CHECK: add :low if X runs backwards
+        direction_pin: i2so.1
+        disable_pin: i2so.0
+        ms3_pin: i2so.3
+
+  # Y: driver socket 2. Homes to the far end of the arm. Y0 is 6 mm from the hard
+  # stop at the beam, because the probe switch leg gets close there with Z low.
+  y:
+    steps_per_mm: 106.6667
+    max_rate_mm_per_min: 10000
+    acceleration_mm_per_sec2: 500
+    max_travel_mm: 590
+    soft_limits: true
+    homing:
+      cycle: 1
+      positive_direction: true
+      mpos_mm: 590
+      seek_mm_per_min: 1500
+      feed_mm_per_min: 100
+      settle_ms: 250
+      seek_scaler: 1.1
+      feed_scaler: 1.1
+    motor0:
+      # Input module 1, channel 2. Normally closed.
+      limit_pos_pin: gpio.32:low
+      hard_limits: false
+      pulloff_mm: 3
+      stepstick:
+        step_pin: i2so.5
+        # CHECK: add :low if Y runs backwards
+        direction_pin: i2so.4
+        disable_pin: i2so.7
+        ms3_pin: i2so.6
+
+  # Z: driver socket 3, through the height control interposer once it is fitted.
+  # There is no Z home switch: every cut finds the sheet with the probe switch.
+  # So Z has no soft limits. Its hard stops are 62 mm apart.
+  z:
+    steps_per_mm: 160
+    max_rate_mm_per_min: 2500
+    acceleration_mm_per_sec2: 250
+    max_travel_mm: 62
+    soft_limits: false
+    motor0:
+      hard_limits: false
+      stepstick:
+        step_pin: i2so.10
+        # CHECK: add :low if Z runs backwards
+        direction_pin: i2so.9
+        disable_pin: i2so.8
+        ms3_pin: i2so.11
+
+# Floating-head switch. Input module 1, channel 4. Normally closed.
+probe:
+  pin: gpio.34:low
+  check_mode_start: true
+
+control:
+  # K1 contact 2, input module 2, channel 2. Closed while the E-stop is released.
+  estop_pin: gpio.25:low
+  # Height control fault: THC board, socket 4 pin 3. High = fault. It uses the
+  # door input because that stops the motors AND turns the torch off. A feed hold
+  # would leave the arc burning in one spot.
+  safety_door_pin: gpio.15:pd
+  # No pause button yet. FluidNC has one door input, and its other pause (feed
+  # hold) leaves the arc on. Input module 2, channel 3 (gpio.39) stays free for it.
+  # Optional start button, input module 2, channel 4. Normally open.
+  cycle_start_pin: gpio.36
+
+# FluidNC still calls this spindle type experimental.
+# M3 S1000 fires the torch and waits for arc OK. M5 stops it.
+PlasmaSpindle:
+  tool_num: 0
+  speed_map: 0=0% 1000=100%
+  # Torch relay module, socket 3.
+  enable_pin: gpio.26
+  # THC board, socket 4 pin 1. Low while the arc is on. With the board unplugged
+  # the pull-up reads "no arc", so the job stops instead of cutting blind.
+  arc_ok_pin: gpio.14:low:pu
+  arc_wait_ms: 3000
+  off_on_alarm: true
+
+# Height control on (M62 P0) and off (M63 P0). THC board, socket 4 pin 2.
+user_outputs:
+  digital0_pin: gpio.13
+
+# FluidNC's defaults (0.002 and 0.01) make curves crawl.
+arc_tolerance_mm: 0.01
+junction_deviation_mm: 0.02
+verbose_errors: true
+report_inches: false
+enable_parking_override_control: false
+use_line_numbers: false
+planner_blocks: 16

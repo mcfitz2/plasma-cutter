@@ -1,0 +1,29 @@
+# Loads the FluidNC settings into the real firmware, built for Linux, and runs G-code through it.
+name: Firmware
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firmware-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulate:
+    name: Settings and G-code on the real FluidNC
+    # g++ 13, as tools/fluidnc-host needs it.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/plasma-cutter-fluidnc-host
+          key: fluidnc-host-${{ hashFiles('tools/fluidnc-host/**') }}
+      - run: tools/fluidnc-host/build.sh
+      - run: python3 firmware/test_firmware.py

@@ -1,0 +1,8 @@
+target/
+__pycache__/
+.DS_Store
+*.f3d.bak
+# never commit controller settings or Wi-Fi details
+*settings*.txt
+secrets*
+.env
