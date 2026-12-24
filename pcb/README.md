@@ -95,4 +95,4 @@ The second command needs KiCad 7, Java, xvfb and [Freerouting 1.9.0](https://git
 - [ ] Check stock of the isolated supply (H0505S-1WR3). Murata's MEJ1S0505SC has the same pin layout
 - [ ] Before soldering the Pico on, power the cutter board and check that `+5V_ISO` is between 4.5 and 5.5 V. Some small parts sit under the Pico and are hard to reach afterward
 - [ ] Test the 9600 baud link through the optocoupler on the bench
-- [ ] Check the interposer against the capacitor behind the Z socket. The model shows about 0.5 mm of clearance
+- [ ] Trim the interposer cable header's solder tails flush. In the model one dips about 0.4 mm into the capacitor behind the Z socket

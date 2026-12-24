@@ -6,7 +6,7 @@
 
 ## Summary
 
-The machine is a cantilevered Cartesian plasma cutter mounted on its own slat table. A 42 in aluminum extrusion X beam along the table’s rear edge carries a rigid 32 in Y arm over a 24 × 24 in work area. For storage the table and machine fold 90° on a rolling cart, to 42.4 × 22.9 × 39.4 in tall.
+The machine is a cantilevered Cartesian plasma cutter mounted on its own slat table. A 42 in aluminum extrusion X beam along the table’s rear edge carries a rigid 32 in Y arm over a 24 × 24 in work area (23.2 in usable in Y with the current FluidNC settings). For storage the table and machine fold 90° on a rolling cart, to 42.4 × 22.9 × 39.4 in tall.
 
 - **Architecture:** a single driven beam with a rigid one-sided arm, the same idea as the Langmuir CrossFire and portable industrial rail cutters. An earlier version folded the arm on a hinge at the carriage; it was dropped because hinge play is multiplied about 13 times at the torch. A SCARA arm was rejected for the same reason.
 - **X axis:** both on-hand 1000 mm HGR20 rails, one on top of the beam and one on its front face, with all four HGH20CA blocks under an L-shaped carriage.
@@ -24,7 +24,7 @@ Dimensions, travel and accuracy figures in this doc are design estimates until t
 | --- | --- |
 | Work area | 24 × 24 in; smaller is acceptable |
 | Floor space in use | A long, narrow cart carrying a welded slat table with the machine bolted to it; open slats, no water table |
-| Storage | Must fit under the CNC router cart, whose crossbars are at least 42 in off the floor (to be measured). Folded: 42.4 in long × 22.9 in deep × 39.4 in tall |
+| Storage | Rolls under the CNC router cart, whose opening is about 42 in tall × 36 in wide × 36 in deep (from memory; if anything bigger). Folded: 42.4 in long × 22.9 in deep × 39.4 in tall, so about 6.4 in of its length sticks out, which is acceptable |
 | Part accuracy | Bolt holes within about ±0.010 to 0.020 in |
 | Cutting speed | 300 in/min or more, enough for 16 ga at 45 A |
 | Material | Mild steel, 16 ga to 1/4 in; brackets and small signs |
@@ -45,7 +45,7 @@ All three axes are belt-driven on profile rails.
 | Axis | Travel | Guidance | Drive | Motor |
 | --- | --- | --- | --- | --- |
 | X (beam) | 782 mm (30.8 in) available, 24 in used | 2 × HGR20 rail, 1000 mm, with 4 × HGH20CA blocks | 9 mm GT3 belt in an omega layout: anchored in printed blocks at both beam ends, wrapping a 20T pulley on the X motor between two smooth idlers that hang on the motor’s front screws | NEMA 23 |
-| Y (rigid arm) | 610 mm (24 in) | 1 × MGN15 rail, 800 mm, with 2 × MGN15H blocks spaced 4 in or more | 9 mm GT3 open belt, about 1716 mm, both ends in the carriage clamp: motor hanging shaft-up behind the arm’s rear end, 20T idler pulley on bearings in a printed tip block; a bumper ear on that block is the hard stop | NEMA 23 |
+| Y (rigid arm) | 609 mm (24.0 in) between hard stops; 590 mm (23.2 in) with the current FluidNC settings | 1 × MGN15 rail, 800 mm, with 2 × MGN15H blocks spaced 4 in or more | 9 mm GT3 open belt, about 1716 mm, both ends in the carriage clamp: motor hanging shaft-up behind the arm’s rear end, 20T idler pulley on bearings in a printed tip block; a bumper ear on that block is the hard stop | NEMA 23 |
 | Z (torch) | 62 mm (2.4 in) | 1 × MGN9 rail, 200 mm, with 2 × MGN9H blocks; the lower block carries the torch and floats 3 mm to work the probe switch | 6 mm GT2 closed-loop belt, 300 mm, 20T pulley to 20T idler | NEMA 17 |
 | A (tube rotator, phase 2) | Continuous | Tube rests on urethane rollers | 4:1 to 5:1 belt reduction to one driven roller shaft | NEMA 17 |
 
@@ -140,8 +140,8 @@ ASA for machine parts, PLA for fit checks. Every part fits the 256 mm build volu
 | Y arm | 1 | 40 × 80 mm aluminum extrusion, about 32 in |
 | Y rail and blocks | 1 rail, 2 blocks | MGN15, 800 mm, MGN15H blocks |
 | Z belt | 1 | GT2, 6 mm × 300 mm closed loop (McMaster 7947K742) |
-| Timing belt | 2 loops | GT3, 9 mm wide: a 1536 mm loop for Y (McMaster 7947K826) and a 2061 mm loop cut open for X (7947K828) |
-| Pulleys and idlers | 3 pulleys, 2 idlers | 20T GT3 pulleys with a 1/4 in bore (3764N128) on both motors; a generic 20T GT3 bearing idler at the Y tip; smooth 9 mm idlers (3693N15) for the X omega. All are in the mounting hardware list |
+| Timing belt | 2 loops | GT3, 9 mm wide: two 2061 mm loops (McMaster 7947K828), one each for X and Y, both cut open |
+| Pulleys and idlers | 2 pulleys, 3 idlers | 20T GT3 pulleys with a 1/4 in bore (3764N128) on both motors; a generic 20T GT3 bearing idler at the Y tip; smooth 9 mm idlers (3693N15) for the X omega. All are in the mounting hardware list |
 | Stepper drivers | 4 | Four are on hand with the controller; buy external drivers only if the NEMA 23s need more current |
 | Power supply | 1 | On hand: enclosed Mean Well style, rating unknown. Planning size 215 × 115 × 30 mm (LRS-200/350). Check its output voltage before connecting it: 6-pack boards before version 1.5 take 28 V at most, later ones 40 V |
 | Casters, 5 in swivel, soft rubber | 4 | Two with brakes in front (McMaster 2370T43), two without in back (2370T15); 6-1/8 in mount height, 200 lb each |
@@ -172,7 +172,7 @@ The Y arm is bolted rigidly to the X carriage, so the squareness between X and Y
 - **Y park and hard stop:** a bumper at the far end of the arm is the Y hard stop. With the table folded the arm points down and the torch carriage rests on it.
 - **Beam-to-table mount:** three welded cross tubes run front to back under the beam and the table, at x 201, 612 and 1023. Each is a 28.5 in length of 1.5 in square tube with three 3/8 in steel pads on top. Two M8 screws per tube go up into the beam’s bottom T-slots, and two 5/16 in bolts hold the table’s front and rear angles. The pads leave 5.4 mm under the X carriage’s front leg, which hangs below the beam. Clamp the tubes flat while welding, and shim under the beam to fine-tune height.
 - **Table fold:** the machine turns on two 1/2 in bolts through the cart’s front posts, at z 280 (beam rear face = 0) and 28.6 mm below the cross tubes. That is within about 15 mm of the machine’s balance point, so it needs no fold-down legs and takes little effort to start. It wants to keep going once it tips, reaching about 30 lb at the table’s front edge at 90°. A 3/8 in pin in each hinge locks it open or folded, and four rubber stops, adjusted by screwing them in or out, take up the play. The slats sit 30.5 in off the floor.
-- **Cart stability (calculated, 24 lb cutter on the shelf):** open, it takes about 160 lb pushing straight down on the table’s front edge to tip it. It tips backward at about 12° open and forward at about 16° folded, with the casters turned the worst way.
+- **Cart stability (out of date, needs redoing):** these figures assume the 24 lb cutter is on the shelf, but it now stands outside the left legs. A later check put sideways tipping at about 20°. The old figures: open, it takes about 160 lb pushing straight down on the table’s front edge to tip it. It tips backward at about 12° open and forward at about 16° folded, with the casters turned the worst way.
 - **No outrigger for now:** the arm’s end cap could later take a roller riding on the far frame tube if sag or bounce shows up in testing.
 
 Mounting hardware, all modeled from McMaster-Carr CAD:
@@ -232,7 +232,7 @@ Mounting hardware, all modeled from McMaster-Carr CAD:
 
 The MGN15 rail needs about 20 M3 T-nuts for the arm’s 8 mm slot; McMaster has none, so they come from another supplier.
 
-The pulleys assume 1/4 in motor shafts, as on the NEMA 23 model. Confirm on the real motors; if they are 8 mm, the three pulleys need another supplier.
+The pulleys assume 1/4 in motor shafts, as on the NEMA 23 model. Confirm on the real motors; if they are 8 mm, the two motor pulleys need another supplier.
 
 Open items on the drives: check the generic GT3 idler’s real dimensions against the Y tip end cap, and add a TPU pad to the Y bumper.
 
@@ -254,7 +254,7 @@ The Z axis is built almost entirely from parts on hand. The torch rides a floati
 - **Guide:** an MGN9 rail, 200 mm (on hand), carrying two MGN9H blocks. The upper block is the Z carriage; the lower one carries the torch. The models are McMaster 7917N39 (195 mm rail) and 7917N15 (carriage), which have the same envelope as an MGN9H. Move the second block over from another 200 mm rail by butting the rail ends together.
 - **Drive:** a NEMA 17 (on hand; McMaster 6627T91 model) in front of the plate, shaft pointing back at it, stood off by the printed 21 mm spacer. Four M3×30 screws run from behind the plate, through the spacer and 4.2 mm into the motor. A 20T pulley and 20T toothed idler carry a 6 mm × 300 mm closed GT2 belt. The idler turns on an M5×30 that slides in a slot to tension the belt. The Z carriage bracket grips one run of the belt in a toothed slot.
 - **Torch:** held pointing down in a split ring 19 mm tall with a 34.93 mm bore, taken from the old mount. An M5×25 with two washers and a locknut pinches it. The nozzle tip sits about 19 mm below the ring.
-- **Travel:** 62 mm. Machine Z0 is the top of the slats (y 82.55 in the model), and material sits on the slats. The nozzle goes from about 5 mm below Z0 to 57 mm above it. The torch centre reaches x 226–1004 and z 146–755; the slats span x 218–1007 and z 139–711, so all but 3 to 8 mm along three edges is within reach.
+- **Travel:** 62 mm. Machine Z0 is the top of the slats (y 82.55 in the model), and material sits on the slats. The nozzle goes from about 5 mm below Z0 to 57 mm above it. The torch centre reaches x 226–1004 and z 146–755; the slats span x 218–1007 and z 139–711, so all but 3 to 8 mm along three edges is within reach. Those are the hard stops. The FluidNC settings narrow it to about x 231–999 and z 152–742, which leaves 8 to 13 mm along those edges out of reach.
 - **Float and probe:** a 45° tab on the torch bracket rests on a matching ledge on the Z carriage bracket. When the nozzle touches the plate the bracket lifts, and a spring plunger in the tab presses the microswitch after about 0.3 mm plus the switch’s own travel. The head can float 3 mm before a solid stop, so the switch never takes the load. The plunger adjusts from below with a 2 mm hex key.
 - **Hard stops:** at the bottom, a foot on the Z carriage bracket lands on the aluminum spacer on the idler axle, just before the lower block reaches the end of the rail. At the top, the bracket meets the motor spacer. At the Y− end with Z low, the printed switch leg would reach the X carriage plate first, so set the Y− soft limit a few millimeters short or add a bumper.
 - **Unpowered:** a direct belt does not hold position, so the torch slides down when the motors are disabled. Park Z low before powering off.
@@ -286,7 +286,7 @@ flowchart TD
   rt1 --> k1["K1 contact 1<br/>11 in (T2), 14 out"] --> vmot["6-pack VMot<br/>drivers and logic"]
   coil -.-> k1
   coil -.-> k2["K1 contact 2, 41 to 44<br/>tells FluidNC the E-stop is pressed"]
-  relay["Relay module<br/>socket 3, GPIO 26"] --> c2 --> cutter["Cutter control port, pins 1 and 2<br/>pin 2 returns through T8"]
+  relay["Relay module<br/>socket 3, GPIO 26"] --> c2 --> cutter["Cutter control port, pins 1 and 2<br/>through THC and cutter boards; returns through T8"]
   cutter --> relay
 ```
 
@@ -332,8 +332,8 @@ Numbered from the ground blocks toward the fuse.
 | T4 | 0 V | Supply V− | 6-pack GND, T5 |
 | T5 | 0 V | T4 | K1 coil A2 |
 | T6 | Torch loop | Relay module NO | E-stop contact 2 |
-| T7 | Torch loop | E-stop contact 2 return | Cutter pin 1 |
-| T8 | Torch loop | Cutter pin 2 | Relay module COM |
+| T7 | Torch loop | E-stop contact 2 return | THC board J3 pin 1, then Cat5 and the cutter board to cutter pin 1 |
+| T8 | Torch loop | Cutter pin 2, through the cutter board and Cat5 to THC board J3 pin 2 | Relay module COM |
 
 ### Cables
 
@@ -414,7 +414,7 @@ The models are the manufacturers’ own CAD, with these exceptions. The two inpu
 - [ ] Power supply mounting: the old supply bracket in the Plasma Table project has a 150 × 50 mm hole pattern, which matches the LRS-350. Confirm on the real supply.
 - [ ] Board and module versions, and the driver type (this plan assumes plug-in drivers).
 - [ ] Cutter control port, with a meter: that pins 1 and 2 only need a contact closure, and whether pins 3 and 4 are a dry contact. Do this before connecting either pair.
-- [ ] Arc voltage port: leave it unconnected.
+- [ ] Arc voltage port: leave it unconnected until the cutter board has passed its bench test and is closed in its box. Then connect it only to the cutter board’s 2-way terminal block (J1).
 - [ ] E-stop test, torch disconnected: pressing it must kill the drivers and open the loop between T6 and T7.
 
 ## Torch height control board
@@ -617,7 +617,7 @@ Findings from the model:
 - **MGN15 rail on a T-slot:** it had the same problem on the arm and now sits on the upper side slot, 60 mm above the arm’s bottom.
 - **Arm position:** to fit 610 mm of Y travel ahead of the X rails, the 32 in arm starts 25 mm behind the beam’s rear face, and the 800 mm MGN15 rail runs from 22 mm behind it to 778 mm in front of it.
 - **Y carriage clearance:** the Y carriage plate’s bottom edge sits 20 mm above the carriage plate, so it passes over the arm root.
-- **Travel:** X 778 mm (30.6 in), Y 609 mm (24.0 in) and Z 62 mm (2.4 in), measured in the model to where parts touch. Y has no spare travel beyond the 24 in work area.
+- **Travel:** X 778 mm (30.6 in), Y 609 mm (24.0 in) and Z 62 mm (2.4 in), measured in the model to where parts touch. The FluidNC settings use 590 mm (23.2 in) of the Y travel, to stay clear of the limit switch and the hard stop.
 - **Top block overhang:** the 44 mm wide HGH20CA blocks on the top rail overhang the beam’s rear face by 2 mm, because the rail sits in the rear T-slot 20 mm from that face.
 - **Right top block direction:** fit the right-hand HGH20CA block on the top rail with its grease fitting facing left, toward the other block. Facing right, the fitting hits the belt tensioner housing about 8 mm early and X can’t reach its limit switch.
 - **X motor position:** the shaft sits 74 mm from the beam’s rear face (`x_motor_z`), clear of the top HGH20CA block, and the top leg is bored for its pilot boss.
@@ -633,7 +633,7 @@ Decided:
 - **Plasma cutter:** Hynade CUT60DN with its hand torch.
 - **Torch trigger:** the cutter’s dry-contact CNC port, closed by the controller’s relay module.
 - **Controller:** FluidNC on the on-hand 6-pack board.
-- **Torch height:** probe before each pierce, then cut at a fixed height. The cutter’s arc-OK signal reaches FluidNC through the THC board.
+- **Torch height:** probe before each pierce. The height control then holds the torch height from the arc voltage; with it switched off, the cut runs at a fixed height. The cutter’s arc-OK signal reaches FluidNC through the THC board.
 - **Height control:** a separate plug-in board between the 6-pack and the Z driver, fed by the cutter’s arc voltage output. FluidNC stays unmodified.
 - **Rigid arm:** the machine bolts to the slat table and folds with it, replacing the folding arm.
 - **Table:** open slats, no water table; it folds 90° on the cart, near its balance point, with the beam on top.
@@ -641,6 +641,7 @@ Decided:
 - **Torch:** handle along X, cable end pointing away from the Y carriage.
 - **Y drive:** belt, with a bumper at the far end as the hard stop and stowed rest.
 - **Outrigger:** not for now.
+- **Storage:** the folded machine goes under the router cart lengthwise and may stick out about 6.4 in. The opening is about 42 in tall × 36 in wide × 36 in deep, which leaves about 2.6 in of height to spare.
 
 Deferred until measured or back in scope:
 
@@ -648,17 +649,15 @@ Deferred until measured or back in scope:
 - [ ] Identify the NEMA 23 motors and their rated current; confirm the four on-hand drivers can supply it
 - [ ] Measure the round section of the hand torch (34.93 mm assumed, but the shield cup’s listed 28 mm suggests about 30 mm), the height of that section, and the distance from the end of the handle to the nozzle tip (35 mm assumed)
 - [ ] CUT60DN arc voltage: the listing shows a 1:1 output (2-pin port, pin 1 positive), so it carries the full arc voltage, over 100 V. It needs a divider and isolation before it reaches the controller. The listing also confirms blowback, non-HF start. Verify both with the manual
-- [ ] CNC router cart: measure the clear height, width between the legs and depth; the folded machine needs 39.4 × 42.4 × 22.9 in plus room to roll
 - [ ] Plasma cutter: measure it. The model uses about 13.5 in long × 7 in wide × 12.3 in tall with the handle up, worked out from the listing photos, probably within 1/2 in or so. Amazon’s 13.58 × 13.78 × 16.93 in is most likely the shipping carton. Do this before cutting the tray. It has 7.2 in of width under the beam overhang, so check the case is no wider than 7 in, and that Hynade allows running it standing on its back end. Also measure the rigid length of the torch connector (8 in assumed), and the enclosure’s flange holes before printing its feet
 
 Next steps:
 
 1. Measure the on-hand rails, blocks and motors.
-2. Measure the router cart opening, then confirm the cart height before cutting tube.
-3. Build a pen-plotter version: plot a 20 in square with diagonals and 1 in circles; diagonals should match within 0.010 in.
-4. Run the 3 lbf stiffness test at the torch, and check squareness after folding and redeploying the table.
-5. Fit the Z axis and torch; cut 16 ga test parts and measure bolt-hole positions.
-6. Add the X extension and tube rotator.
+2. Build a pen-plotter version: plot a 20 in square with diagonals and 1 in circles; diagonals should match within 0.010 in.
+3. Run the 3 lbf stiffness test at the torch, and check squareness after folding and redeploying the table.
+4. Fit the Z axis and torch; cut 16 ga test parts and measure bolt-hole positions.
+5. Add the X extension and tube rotator.
 
 ## Sources
 

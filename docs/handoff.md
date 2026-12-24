@@ -34,7 +34,6 @@ Most of this waits on measuring real parts. Don't cut, print or order the affect
    | Cable chains: outside size, link pitch, bend radius, end holes | Chain shelves and brackets |
    | Plasma cutter outside size; may it stand on its back end? | Cutter tray, footprint, cutter board box |
    | Enclosure flange holes | Printed feet |
-   | Router cart opening: height, width, depth | Whether the folded machine fits at all; check before cutting tube |
 
 2. **Read the labels:** power supply voltage and its 115/230 V switch, 6-Pack board version (28 V limit before version 1.5), stepper driver type.
 3. **Check the cutter's CNC port with a meter** before connecting anything. Pins 1 and 2 should need only a contact closure.
@@ -65,7 +64,7 @@ The machine:
 - **Hand torch, open slats, no water table.** The torch holder, ring and shield stay as drawn until the real torch is measured.
 - **Floating head with a probe switch.** No ohmic sensing: the stock torch has no isolated shield cap.
 - **No X travel lock, no laser crosshair, no outrigger.** The spatter shield protects the torch head; the cutter needs no spark shield of its own.
-- **Nothing may stick out past the machine's footprint,** and the folded machine must fit under the CNC router's cart. That is a hard requirement.
+- **Nothing may stick out past the machine's footprint,** and the folded machine must go under the CNC router's cart. The opening is about 42 in tall × 36 in wide × 36 in deep (the user's figures from memory, if anything bigger; don't ask again). The folded machine is 42.4 in long, so about 6.4 in sticks out of the cart. The user accepted that.
 - **Rails mount with T-nuts,** not tapped holes in the extrusion.
 - **Cable holders and small brackets are printed,** not bought.
 - **Wiring in CAD is only for planning space.** Don't model every wire.
@@ -119,7 +118,7 @@ The boards:
 - **The other board scripts are Linux-only for now.** `check_boards.py` and `generator/` use KiCad 7's Python module and its libraries in `/usr/share/kicad`. Let GitHub run the checks, or use an Ubuntu 24.04 container. Moving them to a newer KiCad is a reasonable cleanup, but keep the self-tests passing.
 - **Saving a board in a newer KiCad converts it,** and KiCad 7 can't open it afterward. That would break `check_boards.py` in CI. Move the checks first.
 - **Fusion:** turn on the MCP server under Preferences > General > API, then add it to Claude Code.
-- **Design doc:** the working copy is the Claude doc "Fold-away CNC plasma cutter: design doc". `docs/design-doc.md` is a copy of it, so change both. They already differ: only the repository copy has the current pins for arc OK and the height control fault, so copy those across.
+- **Design doc:** the working copy is the Claude doc "Fold-away CNC plasma cutter: design doc". `docs/design-doc.md` is a copy of it, so change both. They were brought back in line on 24 Dec 2026.
 - **Skills:** the user's Claude account has skills for this work: `fusion-360-design`, `design-printed-part`, `design-laser-cut-part` and `prepare-print-model`. They hold his design rules, hole sizes and SendCutSend limits. Check that they are available in Claude Code, and load the matching one before designing a part.
 
 ## CAD files
