@@ -1,0 +1,98 @@
+# Torch height control boards
+
+Three small two-layer boards, drawn in KiCad and laid out for JLCPCB's cheapest options. The [design doc](../docs/design-doc.md) explains how the height control works.
+
+**Status: not built.** The schematics and layouts are finished, but no board has been ordered or tested, and the firmware is not written.
+
+![Cutter board in its printed box, lid off](../docs/images/cutter-board.jpg)
+
+| Board | Size | What it does |
+| --- | --- | --- |
+| [cutter-board/](cutter-board/) (rev G) | 91 × 57 mm | Sits on the plasma cutter. Divides the arc voltage by about 101, reads it with a Raspberry Pi Pico and sends it over Cat5 as RS-485 at 9600 baud |
+| [thc-board/](thc-board/) (rev F) | 44.5 × 72.5 mm | Plugs into 6-Pack module socket 4. A 38-pin ESP32 dev board reads the voltage and moves Z to hold the torch height |
+| [z-interposer/](z-interposer/) (rev E) | 22.6 × 29.6 mm | Sits under the Z stepper driver. Switches Z step and direction between FluidNC and the THC board |
+
+Each folder holds the KiCad project, a PDF of the schematic, the parts list (`-bom.csv`, with JLCPCB numbers and what to solder by hand), and the connection list the schematic was generated from.
+
+## Danger: arc voltage
+
+- Half of the cutter board sits at arc voltage, up to about 300 V. **Never plug USB into the Pico while the cutter is powered.**
+- On the cutter board, the 2-way terminal block (J1) carries arc voltage. The 4-way one (J4) is wired to the Cat5. **Never swap them.**
+- At least 6 mm of bare board separates the two sides. Only U2 (isolated supply) and U3 (optocoupler) cross it.
+
+## Wiring
+
+**Cat5, cutter board to THC board**
+
+| RJ45 pins | Signal |
+| --- | --- |
+| 1, 2 | RS-485 A, B |
+| 3, 6 | Arc OK contact |
+| 4, 5 | Torch start |
+| 7, 8 | +5 V, ground |
+
+Use shielded cable. On the THC board, screw terminal J2 is numbered like the RJ45 pins.
+
+**Cutter board terminals:** J1 pin 1 is work (+) and pin 2 is torch (−). J4 pins 1 and 2 are torch start, and pins 3 and 4 are arc OK.
+
+**9-wire cable, THC board J4 to interposer J5, pin 1 to pin 1:** ground, FluidNC Z step, FluidNC Z direction, THC step, THC direction, switch select, select read-back, X step, Y step.
+
+**Pico:** GP0 (pin 1) sends the serial data, GP26 (pin 31) reads the arc voltage, VSYS (pin 39) takes 5 V.
+
+**ESP32:**
+
+| GPIO | Signal | GPIO | Signal |
+| --- | --- | --- | --- |
+| 36 | Arc OK | 27 | Select read-back |
+| 39 | THC enable | 22, 21 | SCL, SDA for an optional display (J6) |
+| 34, 35 | FluidNC Z step, direction | 19 | Fault |
+| 32, 33 | X step, Y step | 18 | Switch select |
+| 25, 26 | THC step, direction | 17, 16 | Status LED, RS-485 receive |
+
+Use a WROOM dev board. A WROVER uses GPIO 16 and 17 itself.
+
+## Mounting
+
+Positions are measured in mm from the top left corner of the board, x then y.
+
+- **Cutter board:** M3 holes at (3.5, 3.5), (87.5, 3.5), (3.5, 53.5) and (87.5, 53.5).
+- **THC board:** 3.5 mm hole at (3.8, 41.56), over the support post of module socket 4, and an M3 hole at (40.7, 3.8). Socket 5 stays free.
+- **Interposer:** no holes; the driver socket holds it. It shifts the driver 2.54 mm sideways.
+
+## Checks
+
+GitHub runs these whenever a board changes:
+
+- **Wiring:** the schematic and the layout both match the connection list, with nothing left unrouted.
+- **Isolation:** the copper gap on the cutter board is at least 6 mm, and only U2 and U3 touch both sides. The 300 V resistor strings stay 1.5 mm from other copper.
+- **Parts:** the board, parts list and bill of materials agree, and every part JLCPCB places has an order number.
+- **Factory limits:** two layers, under 100 mm, with tracks and holes that JLCPCB can make.
+- **KiCad's own rules:** the electrical and design rules checks, run with KiCad 9.
+- **The checks themselves:** copies of the cutter board are broken on purpose to prove the faults are caught.
+
+Each run also exports Gerbers, drill files, part positions and parts lists as a `factory-files` download on the workflow's page. Look them over before ordering: nobody has built from them yet, and part rotations usually need fixing in JLCPCB's preview.
+
+To run the checks at home on Ubuntu 24.04:
+
+    sudo apt install --no-install-recommends kicad kicad-symbols kicad-footprints python3-shapely
+    /usr/bin/python3 pcb/check_boards.py
+
+`pcb/kicad_rules.py` needs KiCad 8 or newer.
+
+## Changing a board
+
+The schematics are generated from [generator/boards.py](generator/boards.py), and the layouts from the other scripts beside it:
+
+    python3 pcb/generator/boards.py pcb
+    FREEROUTING_JAR=freerouting-1.9.0.jar /usr/bin/python3 pcb/generator/cutter.py pcb
+
+The second command needs KiCad 7, Java, xvfb and [Freerouting 1.9.0](https://github.com/freerouting/freerouting/releases/tag/v1.9.0). Routing can come out differently each time, so run the checks afterward. `boards.py` also resets the project files, so lay out every board again after running it. If you edit in KiCad instead, change `boards.py` to match, or the check against the generator will fail.
+
+## Before ordering or powering up
+
+- [ ] Look over all three boards in KiCad
+- [ ] Choose the RJ45 jack, fuse, terminals and headers, which have no order numbers yet
+- [ ] Check stock of the isolated supply (H0505S-1WR3). Murata's MEJ1S0505SC has the same pin layout
+- [ ] Before soldering the Pico on, power the cutter board and check that `+5V_ISO` is between 4.5 and 5.5 V. Some small parts sit under the Pico and are hard to reach afterward
+- [ ] Test the 9600 baud link through the optocoupler on the bench
+- [ ] Check the interposer against the capacitor behind the Z socket. The model shows about 0.5 mm of clearance

@@ -1,0 +1,23 @@
+Comment,Designator,Footprint,LCSC,MPN,Assembly
+47n,C1,C_0603_1608Metric,C1622,,JLCPCB SMT
+100n,"C2,C7,C8",C_0603_1608Metric,C14663,,JLCPCB SMT
+10u,"C3,C4,C5",C_0805_2012Metric,C15850,,JLCPCB SMT
+22u,C6,C_0805_2012Metric,C45783,,JLCPCB SMT
+BAV99,D1,SOT-23,C2500,BAV99,JLCPCB SMT
+B5819W,D2,D_SOD-123,C8598,,JLCPCB SMT
+POWER,D3,LED_0603_1608Metric,C2286,,JLCPCB SMT
+ARC VOLTAGE,J1,"TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal",,2-way 5.0 mm screw terminal,hand-solder
+PICO PINS 1-20,J2,PinHeader_1x20_P2.54mm_Vertical,,"Raspberry Pi Pico, soldered on (on hand)",hand-solder
+CAT5 TO THC BOARD,J3,RJ45_Amphenol_RJHSE5380,,"Shielded RJ45 jack, no magnetics",hand-solder
+CUTTER 4-PIN PORT,J4,"TerminalBlock_Phoenix_MKDS-1,5-4_1x04_P5.00mm_Horizontal",,4-way 5.0 mm screw terminal,hand-solder
+PICO PINS 21-40,J5,PinHeader_1x20_P2.54mm_Vertical,,"Raspberry Pi Pico, soldered on (on hand)",hand-solder
+100k,"R1,R2,R3,R4,R5,R6,R7,R8,R9,R10",R_1206_3216Metric,C17900,,JLCPCB SMT
+10k,"R11,R12",R_0603_1608Metric,C25804,,JLCPCB SMT
+330R,R13,R_0603_1608Metric,C23138,,JLCPCB SMT
+470R,"R14,R17",R_0603_1608Metric,C23179,,JLCPCB SMT
+1k,R15,R_0603_1608Metric,C21190,,JLCPCB SMT
+0R,R16,R_0603_1608Metric,C21189,,do not fit
+AMS1117-3.3,U1,SOT-223-3_TabPin2,C6186,,JLCPCB SMT
+H0505S-1WR3,U2,Converter_DCDC_muRata_MEJ1SxxxxSC_THT,C7500943,H0505S-1WR3 (Murata MEJ1S0505SC fits too),hand-solder
+LTV-817S,U3,SMDIP-4_W9.53mm_Clearance8mm,C109227,LTV-817S-TA1-C,JLCPCB SMT
+SP3485EN,U4,SOIC-8_3.9x4.9mm_P1.27mm,C8963,SP3485EN-L/TR,JLCPCB SMT

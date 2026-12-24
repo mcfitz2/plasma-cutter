@@ -1,0 +1,56 @@
+# Checks the height control boards in pcb/ and exports the files a factory needs.
+name: Circuit boards
+
+on:
+  push:
+    paths: ['pcb/**', '.github/workflows/pcb.yml']
+  pull_request:
+    paths: ['pcb/**', '.github/workflows/pcb.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pcb-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  project-checks:
+    name: Wiring, isolation gap and parts lists
+    # Ubuntu 24.04 packages KiCad 7, the version the boards were drawn with.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install KiCad 7
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends kicad kicad-symbols kicad-footprints python3-shapely
+      - name: Check the boards
+        run: /usr/bin/python3 pcb/check_boards.py
+      - name: Check that the checks notice faults
+        run: /usr/bin/python3 pcb/check_boards.py --self-test
+
+  kicad-rules:
+    name: KiCad electrical and design rules
+    runs-on: ubuntu-24.04
+    container:
+      image: kicad/kicad:9.0
+      options: --user root
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run ERC and DRC
+        run: python3 pcb/kicad_rules.py reports
+      - name: Export factory files
+        run: bash pcb/export_factory_files.sh factory-files
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: rule-check-reports
+          path: reports/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: factory-files
+          path: factory-files/

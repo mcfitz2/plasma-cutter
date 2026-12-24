@@ -1,0 +1,230 @@
+[
+ {
+  "ref": "J1",
+  "value": "CNC I/O MODULE",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical",
+  "dnp": false
+ },
+ {
+  "ref": "R1",
+  "value": "1k",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R2",
+  "value": "1k",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R3",
+  "value": "10k",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R4",
+  "value": "1k",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "D1",
+  "value": "B5819W",
+  "fp": "Diode_SMD:D_SOD-123",
+  "dnp": false
+ },
+ {
+  "ref": "C1",
+  "value": "10u",
+  "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "C2",
+  "value": "10u",
+  "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "J2",
+  "value": "CAT5 TO CUTTER BOARD",
+  "fp": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-8-2.54_1x08_P2.54mm_Horizontal",
+  "dnp": false
+ },
+ {
+  "ref": "F1",
+  "value": "500 mA",
+  "fp": "Fuse:Fuse_Bourns_MF-RHT050",
+  "dnp": false
+ },
+ {
+  "ref": "J3",
+  "value": "TORCH START IN",
+  "fp": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal",
+  "dnp": false
+ },
+ {
+  "ref": "U2",
+  "value": "SP3485EN",
+  "fp": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+  "dnp": false
+ },
+ {
+  "ref": "C3",
+  "value": "100n",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R5",
+  "value": "120R",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R6",
+  "value": "680R",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R7",
+  "value": "680R",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R8",
+  "value": "680R",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "U3",
+  "value": "ICPL-356",
+  "fp": "Package_SO:SO-4_4.4x3.6mm_P2.54mm",
+  "dnp": false
+ },
+ {
+  "ref": "C4",
+  "value": "100n",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R9",
+  "value": "10k",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "J4",
+  "value": "RIBBON",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x09_P2.54mm_Vertical",
+  "dnp": false
+ },
+ {
+  "ref": "R10",
+  "value": "2k2",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R11",
+  "value": "2k2",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R12",
+  "value": "2k2",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R13",
+  "value": "2k2",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R14",
+  "value": "2k2",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R15",
+  "value": "100R",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R16",
+  "value": "100R",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R17",
+  "value": "100R",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R18",
+  "value": "10k",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "J8",
+  "value": "DEVKIT LEFT",
+  "fp": "Connector_PinSocket_2.54mm:PinSocket_1x19_P2.54mm_Vertical",
+  "dnp": false
+ },
+ {
+  "ref": "J9",
+  "value": "LEFT, NARROW BOARD",
+  "fp": "Connector_PinSocket_2.54mm:PinSocket_1x19_P2.54mm_Vertical",
+  "dnp": false
+ },
+ {
+  "ref": "J10",
+  "value": "DEVKIT RIGHT",
+  "fp": "Connector_PinSocket_2.54mm:PinSocket_1x19_P2.54mm_Vertical",
+  "dnp": false
+ },
+ {
+  "ref": "R19",
+  "value": "1k",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "D2",
+  "value": "STATUS",
+  "fp": "LED_SMD:LED_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "J6",
+  "value": "I2C DISPLAY (optional)",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+  "dnp": false
+ },
+ {
+  "ref": "R20",
+  "value": "4k7",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R21",
+  "value": "4k7",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ }
+]

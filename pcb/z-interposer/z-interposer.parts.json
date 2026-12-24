@@ -1,0 +1,74 @@
+[
+ {
+  "ref": "J1",
+  "value": "6-PACK SIGNAL ROW",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical",
+  "dnp": false
+ },
+ {
+  "ref": "J2",
+  "value": "6-PACK POWER ROW",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical",
+  "dnp": false
+ },
+ {
+  "ref": "J3",
+  "value": "DRIVER SIGNAL ROW",
+  "fp": "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical",
+  "dnp": false
+ },
+ {
+  "ref": "J4",
+  "value": "DRIVER POWER ROW",
+  "fp": "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical",
+  "dnp": false
+ },
+ {
+  "ref": "U1",
+  "value": "74HC157D",
+  "fp": "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
+  "dnp": false
+ },
+ {
+  "ref": "C1",
+  "value": "100n",
+  "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R1",
+  "value": "10k",
+  "fp": "Resistor_SMD:R_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R2",
+  "value": "47k",
+  "fp": "Resistor_SMD:R_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R3",
+  "value": "47k",
+  "fp": "Resistor_SMD:R_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R4",
+  "value": "1k",
+  "fp": "Resistor_SMD:R_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "J5",
+  "value": "RIBBON",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x09_P2.54mm_Vertical",
+  "dnp": false
+ },
+ {
+  "ref": "J6",
+  "value": "X/Y STEP TAPS",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+  "dnp": false
+ }
+]

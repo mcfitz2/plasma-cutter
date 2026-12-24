@@ -1,0 +1,224 @@
+[
+ {
+  "ref": "J1",
+  "value": "ARC VOLTAGE",
+  "fp": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal",
+  "dnp": false
+ },
+ {
+  "ref": "R1",
+  "value": "100k",
+  "fp": "Resistor_SMD:R_1206_3216Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R2",
+  "value": "100k",
+  "fp": "Resistor_SMD:R_1206_3216Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R3",
+  "value": "100k",
+  "fp": "Resistor_SMD:R_1206_3216Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R4",
+  "value": "100k",
+  "fp": "Resistor_SMD:R_1206_3216Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R5",
+  "value": "100k",
+  "fp": "Resistor_SMD:R_1206_3216Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R6",
+  "value": "100k",
+  "fp": "Resistor_SMD:R_1206_3216Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R7",
+  "value": "100k",
+  "fp": "Resistor_SMD:R_1206_3216Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R8",
+  "value": "100k",
+  "fp": "Resistor_SMD:R_1206_3216Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R9",
+  "value": "100k",
+  "fp": "Resistor_SMD:R_1206_3216Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R10",
+  "value": "100k",
+  "fp": "Resistor_SMD:R_1206_3216Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R11",
+  "value": "10k",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "C1",
+  "value": "47n",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R12",
+  "value": "10k",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "D1",
+  "value": "BAV99",
+  "fp": "Package_TO_SOT_SMD:SOT-23",
+  "dnp": false
+ },
+ {
+  "ref": "J2",
+  "value": "PICO PINS 1-20",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical",
+  "dnp": false
+ },
+ {
+  "ref": "J5",
+  "value": "PICO PINS 21-40",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical",
+  "dnp": false
+ },
+ {
+  "ref": "C2",
+  "value": "100n",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "U2",
+  "value": "H0505S-1WR3",
+  "fp": "Converter_DCDC:Converter_DCDC_muRata_MEJ1SxxxxSC_THT",
+  "dnp": false
+ },
+ {
+  "ref": "C3",
+  "value": "10u",
+  "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "C4",
+  "value": "10u",
+  "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "D2",
+  "value": "B5819W",
+  "fp": "Diode_SMD:D_SOD-123",
+  "dnp": false
+ },
+ {
+  "ref": "R13",
+  "value": "330R",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "U3",
+  "value": "LTV-817S",
+  "fp": "Package_DIP:SMDIP-4_W9.53mm_Clearance8mm",
+  "dnp": false
+ },
+ {
+  "ref": "R14",
+  "value": "470R",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R17",
+  "value": "470R",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "U1",
+  "value": "AMS1117-3.3",
+  "fp": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+  "dnp": false
+ },
+ {
+  "ref": "C5",
+  "value": "10u",
+  "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "C6",
+  "value": "22u",
+  "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "C7",
+  "value": "100n",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "U4",
+  "value": "SP3485EN",
+  "fp": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+  "dnp": false
+ },
+ {
+  "ref": "C8",
+  "value": "100n",
+  "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R15",
+  "value": "1k",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "D3",
+  "value": "POWER",
+  "fp": "LED_SMD:LED_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "J3",
+  "value": "CAT5 TO THC BOARD",
+  "fp": "Connector_RJ:RJ45_Amphenol_RJHSE5380",
+  "dnp": false
+ },
+ {
+  "ref": "R16",
+  "value": "0R",
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "dnp": true
+ },
+ {
+  "ref": "J4",
+  "value": "CUTTER 4-PIN PORT",
+  "fp": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4_1x04_P5.00mm_Horizontal",
+  "dnp": false
+ }
+]

@@ -18,6 +18,7 @@ A 24 × 24 in CNC plasma cutter that folds up on its own rolling cart. It is mea
 
 - [docs/design-doc.md](docs/design-doc.md): the design, parts lists, wiring and open questions
 - [firmware/](firmware/): the FluidNC settings, what to check on the real machine, and the tests
+- [pcb/](pcb/): the three torch height control boards as KiCad projects, with their checks
 - [gcode/](gcode/): a test program that shows the start and end of a cut
 - [tools/fluidnc-host/](tools/fluidnc-host/): builds the real FluidNC for a PC around a simulated table
 

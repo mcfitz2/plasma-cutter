@@ -548,7 +548,7 @@ Each number below was matched to its JLCPCB part page for value, rating and pack
 
 ### Schematics and fit
 
-All three boards are drawn and laid out as KiCad projects, which are not in this repository yet. Each schematic and layout matches its intended connection list, and KiCad’s design rule check shows only intended part overlaps. The electrical rules check has not been run.
+All three boards are drawn and laid out as KiCad projects, which are in [pcb/](../pcb/). Each schematic and layout matches its intended connection list, and KiCad’s design rule check shows only intended part overlaps. The electrical rules check has not been run.
 
 | Board | Size | Mounting |
 | --- | --- | --- |
