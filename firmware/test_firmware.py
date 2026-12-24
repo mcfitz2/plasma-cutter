@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Runs firmware/config.yaml and the G-code on the real FluidNC, built for the PC.
 
-    tools/fluidnc-host/build.sh && python3 firmware/test_firmware.py
+    bash tools/fluidnc-host/build.sh && python3 firmware/test_firmware.py
 
 Only the table is simulated: motors, switches, the floating head and the arc.
 """

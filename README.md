@@ -25,7 +25,7 @@ A 24 × 24 in CNC plasma cutter that folds up on its own rolling cart. It is mea
 
 GitHub builds FluidNC for Linux on every push, loads `firmware/config.yaml` into it and runs G-code through it. To do the same at home, on Linux or WSL with git, make, g++ 13 and Python 3:
 
-    tools/fluidnc-host/build.sh
+    bash tools/fluidnc-host/build.sh
     python3 firmware/test_firmware.py
 
 ## Safety

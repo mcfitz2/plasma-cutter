@@ -25,5 +25,5 @@ jobs:
         with:
           path: ~/.cache/plasma-cutter-fluidnc-host
           key: fluidnc-host-${{ hashFiles('tools/fluidnc-host/**') }}
-      - run: tools/fluidnc-host/build.sh
+      - run: bash tools/fluidnc-host/build.sh
       - run: python3 firmware/test_firmware.py

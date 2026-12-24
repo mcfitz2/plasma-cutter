@@ -11,7 +11,7 @@ This is [Kerf](https://github.com/TomTF/kerf)'s `tools/fluidnc-host` by Thomas F
 
 **Needs** git, make and g++ 13. The first build takes a minute or two and keeps FluidNC's source in `~/.cache/plasma-cutter-fluidnc-host`.
 
-    ./build.sh
+    bash build.sh
     ../../target/fluidnc-host/fluidnc-host ../../firmware/config.yaml ../../gcode/square-with-hole.nc --sheet=-30 --switch=1
 
 The options and the output are described at the top of `host.cpp`. FluidNC itself (GPLv3) is not part of this repository.
