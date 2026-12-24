@@ -2,7 +2,7 @@
 
 Three small two-layer boards, drawn in KiCad and laid out for JLCPCB's cheapest options. The [design doc](../docs/design-doc.md) explains how the height control works.
 
-**Status: not built.** The schematics and layouts are finished, but no board has been ordered or tested, and the firmware is not written.
+**Status: not built.** The schematics and layouts are finished, but no board has been ordered or tested. The Pico firmware is in [thc-firmware/](../thc-firmware/); the ESP32 firmware is not written.
 
 ![Cutter board in its printed box, lid off](../docs/images/cutter-board.jpg)
 

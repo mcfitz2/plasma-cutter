@@ -16,7 +16,8 @@ Nothing has been built, ordered or wired.
 | THC board, rev F | Same |
 | Z interposer, rev E | Same; bare board, all hand-soldered |
 | Cutter board box | Modeled in Fusion, not printed |
-| Pico and ESP32 firmware | **Not written** |
+| Pico firmware | Written in Rust; passes on an emulated chip, never run on a real one. See [thc-firmware/README.md](../thc-firmware/README.md) |
+| ESP32 firmware | **Not written** |
 
 GitHub checks the boards and the FluidNC settings, and both pass on `main`. See [pcb/README.md](../pcb/README.md) for what the board checks cover.
 
@@ -48,7 +49,7 @@ Most of this waits on measuring real parts. Don't cut, print or order the affect
    - Pick the RJ45 jack, fuse, terminals and headers. They have footprints but no order numbers.
    - Check stock and price of the isolated supply again (H0505S-1WR3, JLCPCB C7500943). It is hand-soldered.
    - Download `factory-files` from the latest Circuit boards run on GitHub. Nobody has opened these files yet, so check the Gerbers in a viewer, and check part rotations in JLCPCB's preview.
-2. **Write the firmware.** The Pico reads the arc voltage and sends it at 9600 baud. The ESP32 runs the height control. Pins are in the pcb README and the behavior is in the design doc. [TomTF/thc](https://github.com/TomTF/thc) is the reference project.
+2. **Write the ESP32 firmware,** in Rust, as the user asked. It runs the height control and gets its readings through the `arc-link` crate in [thc-firmware/](../thc-firmware/). Pins are in the pcb README and the behavior is in the design doc. [TomTF/thc](https://github.com/TomTF/thc) is the reference project.
 3. **Bench test the first cutter board** before soldering the Pico on. `+5V_ISO` should be 4.5 to 5.5 V. Some small parts sit under the Pico and can't be reached afterward.
 4. **Print the box** in ASA. Measure the real heat-set inserts first: the model uses a stand-in shape and 4.0 mm holes.
 
@@ -95,6 +96,7 @@ The boards:
 
 - The 9600 baud link through the optocoupler. Check its edges with a scope.
 - The isolated supply's internal insulation distance. EVISUN's datasheet gives 6,000 V DC but no distance. Mornsun's version of the part states more than 5 mm.
+- The Pico's converter near 125 V, where the chip has a known flaw. See the [firmware README](../thc-firmware/README.md).
 - The voltage scale (about 101 to 1). Calibrate it against a meter.
 - The size of the plasma cutter in CAD, which was estimated from photos.
 - Clearance between the interposer and the 6-Pack capacitor behind the Z socket. In the model, one solder tail touches it by about 0.4 mm, so trim the tails flush.

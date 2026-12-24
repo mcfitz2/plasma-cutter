@@ -510,8 +510,8 @@ The board is drawn in KiCad and laid out for JLCPCB’s lowest-cost options.
 | Board | Function | Part | Notes |
 | --- | --- | --- | --- |
 | Cutter board | Arc voltage divider | Ten 100 kΩ 1206 resistors, five in each lead, over 10 kΩ | About 101:1, so 300 V reads 2.97 V at 0.3 mA |
-| Cutter board | Measurement | Raspberry Pi Pico, on hand | Soldered on the arc side and powered from the isolated 5 V. Its 12-bit converter is averaged over a few hundred samples per reading. Needs its own short firmware, flashed over USB; never connect USB with the cutter powered |
-| Cutter board | Isolation | H0505S-1WR3 isolated supply (C7500943, rated 6,000 V DC) and an LTV-817S optocoupler (C109227) | Only these two parts bridge the barrier. A 470 Ω load resistor keeps the supply above its 20 mA minimum load. The optocoupler limits the link to 9600 baud, about 240 readings a second |
+| Cutter board | Measurement | Raspberry Pi Pico, on hand | Soldered on the arc side and powered from the isolated 5 V. Its 12-bit converter is averaged over 512 samples per reading. The converter has a known flaw at a few fixed values, and one of them falls at 125 V (see the firmware README). Runs its own short Rust firmware, flashed over USB; never connect USB with the cutter powered |
+| Cutter board | Isolation | H0505S-1WR3 isolated supply (C7500943, rated 6,000 V DC) and an LTV-817S optocoupler (C109227) | Only these two parts bridge the barrier. A 470 Ω load resistor keeps the supply above its 20 mA minimum load. The optocoupler limits the link to 9600 baud. The firmware sends 200 readings a second, with a short gap between them so a receiver can find the start of each one |
 | Cutter board | Data link | SP3485 transceiver (C8963), RJ45 jack | Sends only |
 | THC board | Processor | 38-pin ESP32 DevKitC dev board (original ESP32, WROOM type), on hand | Plugs into sockets on the THC board and flashes over its own USB port. Two hole rows per side accept 0.9, 1.0 or 1.1 in row spacing. Hardware pulse counters for the Z, X and Y steps; Wi-Fi setup page |
 | THC board | Data link | SP3485 transceiver (C8963), 8-way screw terminal | Receives only, with termination and idle bias. Terminal numbers match the RJ45 pins of the enclosure’s keystone jack |
@@ -574,7 +574,8 @@ The dev board takes 5 V from the 6-pack through a diode, so a USB cable on it ca
 - [ ] 6-pack: read the board version and confirm the Vcc jumper is at 3.3 V
 - [ ] Enclosure: add a cable entry (keystone jack) for the Cat5 cable to the cutter board
 - [ ] Interposer: trim the cable header’s solder tails flush. In the model one dips about 0.4 mm into the capacitor behind the Z socket
-- [ ] Firmware for the Pico and the ESP32: not written yet
+- [x] Pico firmware: written in Rust, tested on an emulated chip, not yet on a real one
+- [ ] ESP32 firmware, also in Rust: not written yet
 - [ ] On the first cutter board: check the optocoupler serial link’s edges with a scope at 9600 baud. On the first cuts: calibrate the voltage scale against a meter on the arc voltage port
 
 ## Phase 2: X extension and tube rotator

@@ -1,0 +1,42 @@
+# Tests the height control firmware and runs the Pico program on an emulated RP2040.
+name: Height control firmware
+
+on:
+  push:
+    paths: ['thc-firmware/**', '.github/workflows/thc-firmware.yml']
+  pull_request:
+    paths: ['thc-firmware/**', '.github/workflows/thc-firmware.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: thc-firmware-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests and emulated Pico
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt --target thumbv6m-none-eabi && rustup default stable
+      - name: Shared code
+        working-directory: thc-firmware/arc-link
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
+      - name: Pico firmware
+        working-directory: thc-firmware/cutter-board
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --release -- -D warnings
+          cargo build --locked --release
+      - name: Run it on an emulated RP2040
+        working-directory: thc-firmware/cutter-board/sim
+        run: |
+          npm ci
+          npm test
