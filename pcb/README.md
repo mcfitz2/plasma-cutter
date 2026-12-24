@@ -68,7 +68,7 @@ GitHub runs these whenever a board changes:
 - **Parts:** the board, parts list and bill of materials agree, and every part JLCPCB places has an order number.
 - **Factory limits:** two layers, under 100 mm, with tracks and holes that JLCPCB can make.
 - **KiCad's own rules:** the electrical and design rules checks, run with KiCad 9.
-- **The checks themselves:** copies of the cutter board are broken on purpose to prove the faults are caught.
+- **The checks themselves:** copies of the cutter board are broken on purpose, to prove the faults are caught.
 
 Each run also exports Gerbers, drill files, part positions and parts lists as a `factory-files` download on the workflow's page. Look them over before ordering: nobody has built from them yet, and part rotations usually need fixing in JLCPCB's preview.
 

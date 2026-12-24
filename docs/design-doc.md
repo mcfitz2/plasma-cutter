@@ -548,7 +548,7 @@ Each number below was matched to its JLCPCB part page for value, rating and pack
 
 ### Schematics and fit
 
-All three boards are drawn and laid out as KiCad projects, which are in [pcb/](../pcb/). Each schematic and layout matches its intended connection list, and KiCad’s design rule check shows only intended part overlaps. The electrical rules check has not been run.
+All three boards are drawn and laid out as KiCad projects, which are in [pcb/](../pcb/). Each schematic and layout matches its intended connection list, and KiCad’s design rule check shows only intended part overlaps. KiCad’s electrical rules check passes on all three. GitHub repeats these checks whenever a board changes.
 
 | Board | Size | Mounting |
 | --- | --- | --- |
@@ -567,7 +567,7 @@ Measured from the 6-pack V1.8 board files:
 
 The dev board takes 5 V from the 6-pack through a diode, so a USB cable on it cannot feed the 6-pack or the Cat5 supply. Its 3.3 V output powers the RS-485 receiver and the arc OK pull-up. The Cat5 supply and the arc OK loop run from the 6-pack only.
 
-- [ ] Run KiCad’s electrical rules check on all three schematics, and confirm the on-hand dev boards are the 38-pin WROOM type (a WROVER board uses GPIO 16 and 17 internally)
+- [ ] Confirm the on-hand dev boards are the 38-pin WROOM type (a WROVER board uses GPIO 16 and 17 internally)
 - [ ] X and Y step taps: two jumper wires to the interposer’s 3-pin header, or a wider interposer that also carries the X and Y drivers
 - [ ] Cutter ports: identify the 2-pin and 4-pin connector types and which pins carry arc OK
 - [ ] Cutter: check that the foot face is flat and clear where the cutter board’s box is taped

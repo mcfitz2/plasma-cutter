@@ -12,7 +12,7 @@ for b in cutter-board thc-board z-interposer; do
   kicad-cli pcb export pos --format csv --units mm --side both -o "$d/$b-positions.csv" "$here/$b/$b.kicad_pcb"
   cp "$here/$b/$b-bom.csv" "$d/"
   # nothing missing, nothing empty
-  for f in F_Cu.gbr B_Cu.gbr F_Mask.gbr B_Mask.gbr F_Silkscreen.gbr Edge_Cuts.gbr PTH.drl; do
+  for f in F_Cu.gtl B_Cu.gbl F_Mask.gts B_Mask.gbs F_Silkscreen.gto Edge_Cuts.gm1 PTH.drl; do
     test -s "$d/gerbers/$b-$f"
   done
 done

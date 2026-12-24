@@ -3,8 +3,11 @@
 
 Needs kicad-cli 8 or newer; KiCad 7's command line cannot run either check.
 Any error fails, except the part overlaps listed in ALLOWED_OVERLAPS. Warnings are only counted.
+
+    python3 pcb/kicad_rules.py reports      check the boards and keep the reports in reports/
+    python3 pcb/kicad_rules.py --self-test  break copies on purpose and make sure KiCad notices
 """
-import json, pathlib, subprocess, sys, tempfile
+import json, pathlib, re, shutil, subprocess, sys, tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 BOARDS = ('cutter-board', 'thc-board', 'z-interposer')
@@ -16,10 +19,10 @@ ALLOWED_OVERLAPS = {
 }
 
 
-def run(kind, board, out):
+def run(kind, board, out, folder=HERE):
     ext = {'erc': 'kicad_sch', 'drc': 'kicad_pcb'}[kind]
     cmd = ['kicad-cli', {'erc': 'sch', 'drc': 'pcb'}[kind], kind, '--format', 'json', '--severity-all',
-           '-o', str(out), str(HERE / board / f'{board}.{ext}')]
+           '-o', str(out), str(folder / board / f'{board}.{ext}')]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode or not out.exists():
         sys.exit(f'{board}: kicad-cli {kind} did not run\n{r.stdout}{r.stderr}')
@@ -34,7 +37,48 @@ def refs(v):
     return frozenset(i['description'].split()[1] for i in v['items'] if i['description'].startswith('Footprint '))
 
 
+def self_test():
+    """Break copies of the cutter board. If KiCad stays quiet, the check is not really running."""
+    board, ok = 'cutter-board', True
+    ground = r'\(segment [^\n]*\(net (\d+)\)'
+
+    def lose_no_connect(s):         # a pin that is neither wired nor marked unused
+        i = s.index('(no_connect')
+        depth, j = 0, i
+        while True:
+            depth += {'(': 1, ')': -1}.get(s[j], 0)
+            j += 1
+            if not depth:
+                return s[:i] + s[j:]
+
+    def undriven_supply(s):         # power pins with nothing marked as feeding them
+        return s.replace('(pin power_out line', '(pin passive line')
+
+    def short(s):                   # a track handed to another net while still touching its old one
+        nets = re.findall(ground, s)
+        other = next(n for n in nets if n != nets[0])
+        return re.sub(ground, lambda m: m.group(0).replace(f'(net {nets[0]})', f'(net {other})'), s, count=1)
+
+    for what, kind, ext, edit in (('a pin left hanging', 'erc', 'kicad_sch', lose_no_connect),
+                                  ('an undriven supply', 'erc', 'kicad_sch', undriven_supply),
+                                  ('a short circuit', 'drc', 'kicad_pcb', short)):
+        with tempfile.TemporaryDirectory() as t:
+            t = pathlib.Path(t)
+            shutil.copytree(HERE / board, t / board)
+            f = t / board / f'{board}.{ext}'
+            before = f.read_text()
+            after = edit(before)
+            assert after != before, f'{what}: the fault was not planted'
+            f.write_text(after)
+            hit = sorted({v['type'] for v in run(kind, board, t / 'out.json', t) if v['severity'] == 'error'})
+        print(f"{'ok  ' if hit else 'FAIL'} {what}: {', '.join(hit) or 'not noticed'}")
+        ok &= bool(hit)
+    return ok
+
+
 def main():
+    if '--self-test' in sys.argv:
+        sys.exit(0 if self_test() else 1)
     outdir = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(tempfile.mkdtemp())
     outdir.mkdir(parents=True, exist_ok=True)
     bad = 0

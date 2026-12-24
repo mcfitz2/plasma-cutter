@@ -43,6 +43,8 @@ jobs:
       - uses: actions/checkout@v7
       - name: Run ERC and DRC
         run: python3 pcb/kicad_rules.py reports
+      - name: Check that KiCad notices faults
+        run: python3 pcb/kicad_rules.py --self-test
       - name: Export factory files
         run: bash pcb/export_factory_files.sh factory-files
       - uses: actions/upload-artifact@v7
