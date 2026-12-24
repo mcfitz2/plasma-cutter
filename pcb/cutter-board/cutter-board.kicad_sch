@@ -1644,13 +1644,13 @@
     (dnp no)
     (uuid "81ba3e5e-f4a0-417e-ace0-7789ddf5a622")
     (property "Reference" "R11" (at 35.56 84.314 90) (effects (font (size 1.27 1.27))))
-    (property "Value" "10k" (at 35.56 90.946 90) (effects (font (size 1.27 1.27))))
+    (property "Value" "8k2" (at 35.56 90.946 90) (effects (font (size 1.27 1.27))))
     (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
       (at 35.56 87.63 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "" (at 35.56 87.63 0) (effects (font (size 1.27 1.27)) hide))
-    (property "LCSC" "C25804" (at 35.56 87.63 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C25981" (at 35.56 87.63 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid "fdabe250-6a16-4cea-b9d8-3abdb8721d86"))
     (pin "2" (uuid "2eb317b4-4e2d-42f3-8e59-b7baba270612"))
     (instances
@@ -1830,7 +1830,7 @@
     (effects (font (size 2.2 2.2) bold) (justify left bottom))
     (uuid "732c7c5f-bf44-40c1-ac31-18b2a3a4d1de")
   )
-  (text "J1 pin 1 = work lead (+), pin 2 = electrode (-). 500k in each leg, then 10k: about 101:1, 300 V reads 2.97 V."
+  (text "J1 pin 1 = work lead (+), pin 2 = electrode (-). 500k in each leg, then 8.2k: about 123:1, 300 V reads 2.44 V."
     (at 17 28.5 0)
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid "b8e77cd8-82d2-4902-9395-6d076dea71ff")

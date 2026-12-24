@@ -10,7 +10,7 @@ Rust firmware for the [torch height control boards](../pcb/). It has never run o
 
 ## What the Pico does
 
-Every 5 ms it averages 512 samples of the arc voltage and sends one four-byte frame at 9600 baud. The frame layout is at the top of [frame.rs](arc-link/src/frame.rs). A frame says whether the reading is valid, whether it hit the top of the range (333 V), or whether the converter failed.
+Every 5 ms it averages 512 samples of the arc voltage and sends one four-byte frame at 9600 baud. The frame layout is at the top of [frame.rs](arc-link/src/frame.rs). A frame says whether the reading is valid, whether it hit the top of the range (406 V), or whether the converter failed.
 
 If the program hangs, the line goes silent and the watchdog restarts the Pico within about 0.1 s. **The THC board must hold the torch height whenever frames stop, fail their checksum or are not marked valid.**
 
@@ -38,8 +38,8 @@ The last one runs the real program on an emulated RP2040. It sets the converter 
 
 The emulator can't check the optocoupler, electrical noise or the accuracy of the real converter.
 
-## Known weak spot: 125 V
+## Known weak spots
 
-The RP2040's converter has a flaw at four fixed values: 512, 1536, 2560 and 3584 (erratum RP2040-E11, no fix or workaround). With the present divider they fall at about 42, 125, 208 and 292 V. 125 V is within the usual range for cutting steel, so height control could respond poorly there.
+The RP2040's converter has a flaw at four fixed values: 512, 1536, 2560 and 3584 (erratum RP2040-E11, no fix or workaround). With this board's divider they fall at about 51, 152, 254 and 355 V. R11 on the cutter board is 8.2 kΩ to keep them away from the usual cutting voltages: with 10 kΩ, one fell at 125 V. Height control could still respond poorly near 152 V.
 
-Changing R11 on the cutter board from 10 kΩ to 8.2 kΩ would move them to about 51, 152, 254 and 355 V, and raise the top of the range from 333 V to 406 V. That needs a board change and a new value in [measure.rs](arc-link/src/measure.rs). It has not been decided.
+If R11 changes, change the value in [measure.rs](arc-link/src/measure.rs) too.

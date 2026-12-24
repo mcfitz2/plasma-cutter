@@ -77,9 +77,9 @@ function framesFor(code, ms) {
   return found;
 }
 
-for (const [code, status] of [[0, 0], [1000, 0], [1536, 0], [3686, 0], [4095, 1]]) {
+for (const [code, status] of [[0, 0], [1000, 0], [1536, 0], [3028, 0], [4095, 1]]) {
   const frames = framesFor(code, 500);
-  const expected = (code / 4096) * 3.3 * 101;
+  const expected = (code / 4096) * 3.3 * (1_008_200 / 8_200);
   const period = (frames.at(-1).ms - frames[0].ms) / (frames.length - 1);
   console.log(`ADC ${code}: ${frames.length} frames, ${frames[0].volts} V, status ${frames[0].status}, every ${period.toFixed(3)} ms`);
   assert.ok(Math.abs(period - 5) < 0.02, 'frames must start every 5 ms');

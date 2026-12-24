@@ -1356,7 +1356,7 @@
         (effects (font (size 0.8 0.8) (thickness 0.12)))
       (tstamp e3218a9c-e22e-44a2-ac69-7392a7588912)
     )
-    (fp_text value "10k" (at 0 1.43 -90) (layer "F.Fab") hide
+    (fp_text value "8k2" (at 0 1.43 -90) (layer "F.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)))
       (tstamp f42e1d46-c43f-481c-8c79-3a94d11175d0)
     )

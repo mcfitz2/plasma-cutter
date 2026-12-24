@@ -8,7 +8,7 @@ Three small two-layer boards, drawn in KiCad and laid out for JLCPCB's cheapest 
 
 | Board | Size | What it does |
 | --- | --- | --- |
-| [cutter-board/](cutter-board/) (rev G) | 91 × 57 mm | Sits on the plasma cutter. Divides the arc voltage by about 101, reads it with a Raspberry Pi Pico and sends it over Cat5 as RS-485 at 9600 baud |
+| [cutter-board/](cutter-board/) (rev G) | 91 × 57 mm | Sits on the plasma cutter. Divides the arc voltage by about 123, reads it with a Raspberry Pi Pico and sends it over Cat5 as RS-485 at 9600 baud |
 | [thc-board/](thc-board/) (rev F) | 44.5 × 72.5 mm | Plugs into 6-Pack module socket 4. A 38-pin ESP32 dev board reads the voltage and moves Z to hold the torch height |
 | [z-interposer/](z-interposer/) (rev E) | 22.6 × 29.6 mm | Sits under the Z stepper driver. Switches Z step and direction between FluidNC and the THC board |
 

@@ -12,7 +12,8 @@ CAT5 TO THC BOARD,J3,RJ45_Amphenol_RJHSE5380,,"Shielded RJ45 jack, no magnetics"
 CUTTER 4-PIN PORT,J4,"TerminalBlock_Phoenix_MKDS-1,5-4_1x04_P5.00mm_Horizontal",,4-way 5.0 mm screw terminal,hand-solder
 PICO PINS 21-40,J5,PinHeader_1x20_P2.54mm_Vertical,,"Raspberry Pi Pico, soldered on (on hand)",hand-solder
 100k,"R1,R2,R3,R4,R5,R6,R7,R8,R9,R10",R_1206_3216Metric,C17900,,JLCPCB SMT
-10k,"R11,R12",R_0603_1608Metric,C25804,,JLCPCB SMT
+8k2,R11,R_0603_1608Metric,C25981,,JLCPCB SMT
+10k,R12,R_0603_1608Metric,C25804,,JLCPCB SMT
 330R,R13,R_0603_1608Metric,C23138,,JLCPCB SMT
 470R,"R14,R17",R_0603_1608Metric,C23179,,JLCPCB SMT
 1k,R15,R_0603_1608Metric,C21190,,JLCPCB SMT

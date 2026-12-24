@@ -3,9 +3,9 @@
 use crate::{ArcVoltage, Reading};
 
 /// Resistance across the whole divider: ten 100 kΩ resistors plus R11, in ohms.
-const DIVIDER_TOTAL_OHMS: u64 = 1_010_000;
+const DIVIDER_TOTAL_OHMS: u64 = 1_008_200;
 /// R11, the resistor the ADC measures across, in ohms.
-const DIVIDER_SENSE_OHMS: u64 = 10_000;
+const DIVIDER_SENSE_OHMS: u64 = 8_200;
 /// The Pico's 3.3 V supply is the ADC reference, in 10 mV steps.
 const REFERENCE_CENTIVOLTS: u64 = 330;
 /// Number of codes of the 12-bit ADC.
@@ -66,9 +66,9 @@ mod tests {
     }
 
     #[test]
-    fn design_point_300_v_gives_2_97_v_at_the_adc() {
-        // 2.97 V / 3.3 V x 4096 = 3686.4
-        let v = centivolts(average(&[3686; 512]));
+    fn design_point_300_v_gives_2_44_v_at_the_adc() {
+        // 300 V / 122.95 = 2.44 V, and 2.44 V / 3.3 V x 4096 = 3028.5
+        let v = centivolts(average(&[3028; 512]));
         assert!((29_980..=30_010).contains(&v), "{v}");
     }
 
@@ -91,7 +91,7 @@ mod tests {
 
     #[test]
     fn full_scale_fits_the_frame() {
-        assert_eq!(centivolts(average(&[4095; 512])), 33_322);
+        assert_eq!(centivolts(average(&[4095; 512])), 40_564);
     }
 
     #[test]

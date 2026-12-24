@@ -509,8 +509,8 @@ The board is drawn in KiCad and laid out for JLCPCB’s lowest-cost options.
 
 | Board | Function | Part | Notes |
 | --- | --- | --- | --- |
-| Cutter board | Arc voltage divider | Ten 100 kΩ 1206 resistors, five in each lead, over 10 kΩ | About 101:1, so 300 V reads 2.97 V at 0.3 mA |
-| Cutter board | Measurement | Raspberry Pi Pico, on hand | Soldered on the arc side and powered from the isolated 5 V. Its 12-bit converter is averaged over 512 samples per reading. The converter has a known flaw at a few fixed values, and one of them falls at 125 V (see the firmware README). Runs its own short Rust firmware, flashed over USB; never connect USB with the cutter powered |
+| Cutter board | Arc voltage divider | Ten 100 kΩ 1206 resistors, five in each lead, over 8.2 kΩ | About 123:1, so 300 V reads 2.44 V at 0.3 mA |
+| Cutter board | Measurement | Raspberry Pi Pico, on hand | Soldered on the arc side and powered from the isolated 5 V. Its 12-bit converter is averaged over 512 samples per reading. The converter has a known flaw at a few fixed values, and the divider puts them away from the usual cutting voltages (see the firmware README). Runs its own short Rust firmware, flashed over USB; never connect USB with the cutter powered |
 | Cutter board | Isolation | H0505S-1WR3 isolated supply (C7500943, rated 6,000 V DC) and an LTV-817S optocoupler (C109227) | Only these two parts bridge the barrier. A 470 Ω load resistor keeps the supply above its 20 mA minimum load. The optocoupler limits the link to 9600 baud. The firmware sends 200 readings a second, with a short gap between them so a receiver can find the start of each one |
 | Cutter board | Data link | SP3485 transceiver (C8963), RJ45 jack | Sends only |
 | THC board | Processor | 38-pin ESP32 DevKitC dev board (original ESP32, WROOM type), on hand | Plugs into sockets on the THC board and flashes over its own USB port. Two hole rows per side accept 0.9, 1.0 or 1.1 in row spacing. Hardware pulse counters for the Z, X and Y steps; Wi-Fi setup page |
@@ -536,6 +536,7 @@ Each number below was matched to its JLCPCB part page for value, rating and pack
 | 1 kΩ, 0603 | [C21190](https://jlcpcb.com/partdetail/C21190) | Cutter, THC |
 | 2.2 kΩ, 0603 | [C4190](https://jlcpcb.com/partdetail/C4190) | THC |
 | 4.7 kΩ, 0603 | [C23162](https://jlcpcb.com/partdetail/C23162) | THC |
+| 8.2 kΩ, 0603 | [C25981](https://jlcpcb.com/partdetail/C25981) | Cutter |
 | 10 kΩ, 0603 | [C25804](https://jlcpcb.com/partdetail/C25804) | Cutter, THC |
 | 100 kΩ 200 V, 1206 | [C17900](https://jlcpcb.com/partdetail/C17900) | Cutter |
 | BAV99 clamp diode | [C2500](https://jlcpcb.com/partdetail/C2500) | Cutter |

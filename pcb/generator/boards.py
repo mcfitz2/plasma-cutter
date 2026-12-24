@@ -8,7 +8,7 @@ R1206 = 'Resistor_SMD:R_1206_3216Metric'
 C0603 = 'Capacitor_SMD:C_0603_1608Metric'
 C0805 = 'Capacitor_SMD:C_0805_2012Metric'
 LED0603 = 'LED_SMD:LED_0603_1608Metric'
-RVAL = {'10k': 'C25804', '1k': 'C21190', '100R': 'C22775', '2k2': 'C4190', '47k': 'C25819', '5k1': 'C23186',
+RVAL = {'10k': 'C25804', '8k2': 'C25981', '1k': 'C21190', '100R': 'C22775', '2k2': 'C4190', '47k': 'C25819', '5k1': 'C23186',
         '4k7': 'C23162', '680R': 'C23228', '120R': 'C22787', '0R': 'C21189', '330R': 'C23138', '470R': 'C23179'}
 CVAL = {'100n': ('C14663', C0603), '47n': ('C1622', C0603), '1u': ('C15849', C0603),
         '10u': ('C15850', C0805), '22u': ('C45783', C0805)}
@@ -52,7 +52,7 @@ def cutter_board():
     s.column('a', 15, 128); s.column('b', 149, 128); s.column('c', 283, 125)
 
     s.block('Arc voltage input (ARC SIDE, up to 300 V)', 'a',
-            'J1 pin 1 = work lead (+), pin 2 = electrode (-). 500k in each leg, then 10k: about 101:1, 300 V reads 2.97 V.')
+            'J1 pin 1 = work lead (+), pin 2 = electrode (-). 500k in each leg, then 8.2k: about 123:1, 300 V reads 2.44 V.')
     s.add('Connector:Screw_Terminal_01x02', 'J1', 'ARC VOLTAGE', {'1': 'ARC_P', '2': 'ARC_N'},
           'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal', hand=True,
           mpn='2-way 5.0 mm screw terminal')
@@ -62,7 +62,7 @@ def cutter_board():
     chain = ['ARC_N', 'RN1', 'RN2', 'RN3', 'RN4', 'GND_ISO']
     for a, b in zip(chain, chain[1:]): s.R1206('100k', a, b, 'C17900')
     s.newrow()
-    s.R('10k', 'ARC_DIV', 'GND_ISO'); s.C('47n', 'ARC_DIV', 'GND_ISO'); s.R('10k', 'ARC_DIV', 'ARC_ADC')
+    s.R('8k2', 'ARC_DIV', 'GND_ISO'); s.C('47n', 'ARC_DIV', 'GND_ISO'); s.R('10k', 'ARC_DIV', 'ARC_ADC')
     s.add('Diode:BAV99', 'D1', 'BAV99', {'1': 'GND_ISO', '2': '+3V3_ISO', '3': 'ARC_ADC'},
           'Package_TO_SOT_SMD:SOT-23', 'C2500', mpn='BAV99')
     s.end_block()

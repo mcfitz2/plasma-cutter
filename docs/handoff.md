@@ -96,8 +96,8 @@ The boards:
 
 - The 9600 baud link through the optocoupler. Check its edges with a scope.
 - The isolated supply's internal insulation distance. EVISUN's datasheet gives 6,000 V DC but no distance. Mornsun's version of the part states more than 5 mm.
-- The Pico's converter near 125 V, where the chip has a known flaw. See the [firmware README](../thc-firmware/README.md).
-- The voltage scale (about 101 to 1). Calibrate it against a meter.
+- The Pico's converter near 152 V, where the chip has a known flaw. See the [firmware README](../thc-firmware/README.md).
+- The voltage scale (about 123 to 1). Calibrate it against a meter.
 - The size of the plasma cutter in CAD, which was estimated from photos.
 - Clearance between the interposer and the 6-Pack capacitor behind the Z socket. In the model, one solder tail touches it by about 0.4 mm, so trim the tails flush.
 
