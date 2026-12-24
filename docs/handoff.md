@@ -1,6 +1,6 @@
 # Handoff: moving to Claude Code on the Mac
 
-*Written 24 Dec 2026. This covers the torch height control boards, their CAD models and this repository. The [design doc](design-doc.md) covers the whole machine.*
+*Written 24 Dec 2026. Two sessions wrote this: one designed the machine, its wiring plan and the FluidNC settings, the other the torch height control boards. The [design doc](design-doc.md) has the full design and parts lists.*
 
 ## Where things stand
 
@@ -9,6 +9,8 @@ Nothing has been built, ordered or wired.
 | Piece | State |
 | --- | --- |
 | Machine CAD | Finished in Fusion: "Fold-away plasma cutter", version 167 |
+| Machine design check | Passed for full travel, folding, plates, screws and tipping, before the cutter board and its box were added |
+| Laser-cut and print files | **Not exported**, except one DXF (see [CAD files](#cad-files)) |
 | FluidNC settings | Written; pass the simulation in CI, never run on the real controller |
 | Cutter board, rev G | Schematic and layout finished, checks pass, not ordered |
 | THC board, rev F | Same |
@@ -18,7 +20,29 @@ Nothing has been built, ordered or wired.
 
 GitHub checks the boards and the FluidNC settings, and both pass on `main`. See [pcb/README.md](../pcb/README.md) for what the board checks cover.
 
-## What to do next
+## What to do next: the machine
+
+Most of this waits on measuring real parts. Don't cut, print or order the affected parts before then.
+
+1. **Measure what is on hand:**
+
+   | Measure | It decides |
+   | --- | --- |
+   | HGR20 rail hole pitch and end offset, HGH20CA block holes | X carriage plate and rail screws |
+   | NEMA 23 motors: shaft size, body length, rated current, step angle | Pulleys (1/4 in bore assumed), drivers, steps per mm |
+   | Hand torch: round section, its height, handle end to nozzle tip | Torch ring and spatter shield |
+   | Cable chains: outside size, link pitch, bend radius, end holes | Chain shelves and brackets |
+   | Plasma cutter outside size; may it stand on its back end? | Cutter tray, footprint, cutter board box |
+   | Enclosure flange holes | Printed feet |
+   | Router cart opening: height, width, depth | Whether the folded machine fits at all; check before cutting tube |
+
+2. **Read the labels:** power supply voltage and its 115/230 V switch, 6-Pack board version (28 V limit before version 1.5), stepper driver type.
+3. **Check the cutter's CNC port with a meter** before connecting anything. Pins 1 and 2 should need only a contact closure.
+4. **Export the files to order and print** once the sizes are confirmed. The laser-cut parts are planned for SendCutSend. Uploading, accepting terms and paying are the user's steps.
+5. **Build a pen-plotter version first,** then fit the torch. The acceptance tests are in the design doc.
+6. **Bring up the controller** with the checklist in [firmware/README.md](../firmware/README.md), with the torch cable unplugged.
+
+## What to do next: the height control boards
 
 1. **Order the boards.** First:
    - Look over all three in KiCad.
@@ -35,6 +59,19 @@ The design doc's open items list the real-world measurements still needed. For t
 
 Don't reopen these without a reason.
 
+The machine:
+
+- **Rigid Y arm; the whole table folds.** An earlier folding arm was dropped because play in its hinge grew about 13 times at the torch.
+- **Hand torch, open slats, no water table.** The torch holder, ring and shield stay as drawn until the real torch is measured.
+- **Floating head with a probe switch.** No ohmic sensing: the stock torch has no isolated shield cap.
+- **No X travel lock, no laser crosshair, no outrigger.** The spatter shield protects the torch head; the cutter needs no spark shield of its own.
+- **Nothing may stick out past the machine's footprint,** and the folded machine must fit under the CNC router's cart. That is a hard requirement.
+- **Rails mount with T-nuts,** not tapped holes in the extrusion.
+- **Cable holders and small brackets are printed,** not bought.
+- **Wiring in CAD is only for planning space.** Don't model every wire.
+
+The boards and controller:
+
 - **FluidNC stays unmodified.** Height control is separate hardware that switches the Z step signals.
 - **Arc voltage stays at the cutter.** Only RS-485 data, 5 V, arc OK and torch start travel over the Cat5.
 - **6-Pack module socket 5 stays free.** That is why the THC board has its odd shape.
@@ -47,11 +84,33 @@ Don't reopen these without a reason.
 
 ## Not proven
 
+The machine:
+
+- Every size in the measuring table above.
+- FluidNC on the real 6-Pack: driver type, microstepping, motor directions, switch wiring, and that the torch relay stays off while the board starts.
+- Usable Y travel. The settings allow 590 mm (23.2 in), a little under the 24 in goal, to stay clear of the switch and the stop.
+- Stability. The last check put sideways tipping at about 20°. The tipping figures in the design doc were worked out with the cutter on the shelf, before it moved outside the left legs.
+- The T-slot cable tie holders. Print one and try it; the clip thickness is the parameter `tslot_clip_t`.
+
+The boards:
+
 - The 9600 baud link through the optocoupler. Check its edges with a scope.
 - The isolated supply's internal insulation distance. EVISUN's datasheet gives 6,000 V DC but no distance. Mornsun's version of the part states more than 5 mm.
 - The voltage scale (about 101 to 1). Calibrate it against a meter.
 - The size of the plasma cutter in CAD, which was estimated from photos.
 - Clearance between the interposer and the 6-Pack capacitor behind the Z socket. In the model, one solder tail touches it by about 0.4 mm, so trim the tails flush.
+
+## FluidNC settings and their tests
+
+[firmware/README.md](../firmware/README.md) explains the settings and the G-code rules. Worth knowing before changing anything:
+
+- **The tests run the real FluidNC v4.0.3,** built for Linux around a simulated table. On a Mac, let GitHub run them or use an Ubuntu 24.04 container: the build needs g++ 13.
+- **The simulated switches always agree with the settings file,** whatever polarity it gives. So `test_pins` also holds the expected wiring by hand. Change both only when the real wiring changes.
+- **Comments in `config.yaml` need their own line.** FluidNC reads one after a value as part of the value.
+- **Pause (feed hold) leaves the torch on.** The height control fault uses the safety-door input because that also turns the torch off. FluidNC has only one such input, so there is no pause button yet. Input gpio.39 is kept for it.
+- **Arc OK is on gpio.14,** through the THC board. It was on gpio.35 in earlier plans, and that input is now free.
+- **The test G-code is not a cut chart.** Its speeds, heights and pierce time are placeholders, as is the 1.0 mm probe switch travel.
+- **Not decided yet:** which program makes the G-code. Whatever it is has to follow the G-code rules in the firmware README. [Kerf](https://github.com/TomTF/kerf), by the author of the reference height control project, is made for FluidNC plasma tables and worth a look.
 
 ## Setting up on the Mac
 
@@ -60,16 +119,26 @@ Don't reopen these without a reason.
 - **The other board scripts are Linux-only for now.** `check_boards.py` and `generator/` use KiCad 7's Python module and its libraries in `/usr/share/kicad`. Let GitHub run the checks, or use an Ubuntu 24.04 container. Moving them to a newer KiCad is a reasonable cleanup, but keep the self-tests passing.
 - **Saving a board in a newer KiCad converts it,** and KiCad 7 can't open it afterward. That would break `check_boards.py` in CI. Move the checks first.
 - **Fusion:** turn on the MCP server under Preferences > General > API, then add it to Claude Code.
-- **Design doc:** the working copy is the Claude doc "Fold-away CNC plasma cutter: design doc". `docs/design-doc.md` is a copy of it, so change both.
+- **Design doc:** the working copy is the Claude doc "Fold-away CNC plasma cutter: design doc". `docs/design-doc.md` is a copy of it, so change both. They already differ: only the repository copy has the current pins for arc OK and the height control fault, so copy those across.
+- **Skills:** the user's Claude account has skills for this work: `fusion-360-design`, `design-printed-part`, `design-laser-cut-part` and `prepare-print-model`. They hold his design rules, hole sizes and SendCutSend limits. Check that they are available in Claude Code, and load the matching one before designing a part.
 
 ## CAD files
 
 Board models are on the Mac in `~/Documents/THC boards 3D/`. The current ones are **THC cutter board rev G**, **THC board rev F** and **Z interposer rev E**. Older revisions there can be ignored.
 
+The only cut file so far is `Y carriage plate 5052 0.187in rev2.dxf`, in `~/Pictures/plasma-cutter-screenshots/`. Compare it with the model before using it. That folder also has pictures from the whole design; many show older versions.
+
 In Fusion:
 
 - **"Fold-away plasma cutter"** holds the whole machine. The cutter board, its box, screws, inserts and tape are in "THC cutter board assembly", inside "Cart assembly".
 - **"6-pack FluidNC controller with modules and drivers"** is a separate document, linked into the first. The THC board and Z interposer live there. Edit that document, save it, wait for the upload, then update the link in the main assembly.
+
+Moving the machine in the model:
+
+- X, Y, Z and the torch float have slider joints with real limits: X 778 mm, Y 609 mm, Z 62 mm, float 3 mm. The "Table fold" joint turns 0 to 90°.
+- **Park X before folding,** in the model and on the real machine: 160 to 480 mm from its left hard stop. Outside that range the arm hits the cart's feet or casters.
+- The table is fixed in the model, so the cart is the part that turns.
+- Put every joint back to its home position after a check.
 
 Two leftovers were open in Fusion when this was written:
 
@@ -91,7 +160,13 @@ Export with `kicad-cli pcb export step --subst-models --user-origin 100x100mm`. 
 - `print()` output may not come back. Raising an exception with the data works, but **a script that raises undoes all its changes**. Read and write in separate scripts.
 - **Save before opening another version of a file.** Opening an old version and closing it once closed the unsaved working copy too.
 - A script that times out has often finished. Check before running it again.
-- The API works in centimeters.
+- An open dialog in Fusion blocks scripts. Ask the user to press Esc.
+- The API works in centimeters, joint values and limits included.
+- Read a new part's bounding box in a separate script. In the script that creates it, the numbers are stale.
+- Don't delete the first instance of a part that others were copied from. The copies lose their source.
+- Fusion adds " (1)" to some feature names, so match on the start of the name.
+- For long checks, write the results to a file in `~/Pictures/plasma-cutter-screenshots/` and read that.
+- In overlap checks, leave out faces that only touch. Threads, heat-set inserts and belt teeth overlap on purpose. If a check finds nothing, prove it can find an overlap you know about.
 - To place copies of a part, add them with an explicit position. Copying an existing part's transform put them in the wrong place, and moving parts afterward added a new timeline warning.
 - Eight older timeline warnings are normal in the main assembly: Planar 5, Position2, 3, 5, 8, 9 and 10, and "X limit switch 4.5 mm left".
 - After any change, compare the rest of the assembly's positions with what they were before.
