@@ -17,7 +17,7 @@ Nothing has been built, ordered or wired.
 | Z interposer, rev E | Same; bare board, all hand-soldered |
 | Cutter board box | Modeled in Fusion, not printed |
 | Pico firmware | Written in Rust; passes on an emulated chip, never run on a real one. See [thc-firmware/README.md](../thc-firmware/README.md) |
-| ESP32 firmware | **Not written** |
+| ESP32 firmware | Written in Rust; the height control passes on a simulated machine and the program starts on an emulated chip. Never run on a real one. The Wi-Fi setup page is not written; settings go over USB |
 
 GitHub checks the boards and the FluidNC settings, and both pass on `main`. See [pcb/README.md](../pcb/README.md) for what the board checks cover.
 
@@ -49,7 +49,7 @@ Most of this waits on measuring real parts. Don't cut, print or order the affect
    - Pick the RJ45 jack, fuse, terminals and headers. They have footprints but no order numbers.
    - Check stock and price of the isolated supply again (H0505S-1WR3, JLCPCB C7500943). It is hand-soldered.
    - Download `factory-files` from the latest Circuit boards run on GitHub. Nobody has opened these files yet, so check the Gerbers in a viewer, and check part rotations in JLCPCB's preview.
-2. **Write the ESP32 firmware,** in Rust, as the user asked. It runs the height control and gets its readings through the `arc-link` crate in [thc-firmware/](../thc-firmware/). Pins are in the pcb README and the behavior is in the design doc. [TomTF/thc](https://github.com/TomTF/thc) is the reference project.
+2. **Check the ESP32 dev board:** `espflash board-info` must show chip revision 3.0 or newer. Then load the firmware and go through the checks in [thc-firmware/README.md](../thc-firmware/README.md#settings).
 3. **Bench test the first cutter board** before soldering the Pico on. `+5V_ISO` should be 4.5 to 5.5 V. Some small parts sit under the Pico and can't be reached afterward.
 4. **Print the box** in ASA. Measure the real heat-set inserts first: the model uses a stand-in shape and 4.0 mm holes.
 

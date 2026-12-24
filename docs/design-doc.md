@@ -442,7 +442,7 @@ flowchart TD
   pass <--> cable
   subgraph thc["THC board, 6-pack module socket 4"]
     opto["Arc OK optocoupler"]
-    esp["ESP32: control loop, step counters, Wi-Fi setup page"]
+    esp["ESP32: control loop, step counters, USB setup console"]
     tp["Torch start pass-through"]
   end
   cable <--> thc
@@ -481,7 +481,7 @@ The Cat5 cable’s four pairs carry RS-485 data, 5 V power, arc OK and torch sta
 | THC enable | FluidNC user output 0 (`M62 P0` on, `M63 P0` off) → THC board | Socket 4 pin 2 (gpio.13) |  |
 | THC fault | THC board → FluidNC | Socket 4 pin 3 (gpio.15) | Uses FluidNC’s safety-door input, so a THC fault stops the motors and turns the torch off. A feed hold would leave the arc burning in one spot |
 | Socket 4 pin 4 | Unconnected | gpio.12 | It sets the ESP32’s boot mode |
-| Setup and status | THC board ↔ phone or PC | Wi-Fi page and USB | Target voltage, tuning values, live arc voltage |
+| Setup and status | THC board ↔ PC | USB serial console; a Wi-Fi page is not written yet | Target voltage, tuning values, live arc voltage |
 
 ### Behavior
 
@@ -489,10 +489,10 @@ The board only moves Z while the arc is on and height control is enabled. The st
 
 - **Pass-through:** the default. FluidNC’s Z steps go straight to the driver, and the board only counts them.
 - **Active:** starts after `M62 P0`, arc OK and a short settling delay. The board takes over Z and moves it to hold the arc voltage at the target, within about 8 mm up and 3 mm down of the cut’s starting height.
-- **Target voltage:** sampled just after the pierce, at the probed cut height, so no cut chart is needed. A fixed target can be entered on the setup page instead.
+- **Target voltage:** sampled just after the pierce, at the probed cut height, so no cut chart is needed. A fixed target can be set on the USB console instead.
 - **Hold:** height freezes when XY speed drops at a corner, when the voltage jumps (crossing a kerf), when the voltage leaves its valid range, or when readings from the cutter board stop or fail their checksum.
-- **Hand-back:** after arc off, a lowered torch is raised at once. A raised torch stays put, and the board absorbs that many of FluidNC’s next upward steps. FluidNC’s Z position stays true either way.
-- **Fault:** a hung processor, a switch that reads back wrong or an impossible step count returns Z to FluidNC and raises the fault line.
+- **Hand-back:** after arc off, a lowered torch is raised at once. A raised torch stays put, and the board absorbs that many of FluidNC’s next upward steps. FluidNC’s Z position stays true either way. The G-code must raise Z more than 8 mm after each cut before it lowers or probes; lowering first is a fault.
+- **Fault:** a hung processor, a switch that reads back wrong, an impossible step count, or lowering Z too soon after a cut returns Z to FluidNC and raises the fault line.
 
 `M62` and `M63` wait for buffered motion to finish, so they go at the pierce and after `M5`, never mid-cut. Corner holds therefore rely on the X and Y step counts.
 
@@ -513,7 +513,7 @@ The board is drawn in KiCad and laid out for JLCPCB’s lowest-cost options.
 | Cutter board | Measurement | Raspberry Pi Pico, on hand | Soldered on the arc side and powered from the isolated 5 V. Its 12-bit converter is averaged over 512 samples per reading. The converter has a known flaw at a few fixed values, and the divider puts them away from the usual cutting voltages (see the firmware README). Runs its own short Rust firmware, flashed over USB; never connect USB with the cutter powered |
 | Cutter board | Isolation | H0505S-1WR3 isolated supply (C7500943, rated 6,000 V DC) and an LTV-817S optocoupler (C109227) | Only these two parts bridge the barrier. A 470 Ω load resistor keeps the supply above its 20 mA minimum load. The optocoupler limits the link to 9600 baud. The firmware sends 200 readings a second, with a short gap between them so a receiver can find the start of each one |
 | Cutter board | Data link | SP3485 transceiver (C8963), RJ45 jack | Sends only |
-| THC board | Processor | 38-pin ESP32 DevKitC dev board (original ESP32, WROOM type), on hand | Plugs into sockets on the THC board and flashes over its own USB port. Two hole rows per side accept 0.9, 1.0 or 1.1 in row spacing. Hardware pulse counters for the Z, X and Y steps; Wi-Fi setup page |
+| THC board | Processor | 38-pin ESP32 DevKitC dev board (original ESP32, WROOM type), on hand | Plugs into sockets on the THC board and flashes over its own USB port. Two hole rows per side accept 0.9, 1.0 or 1.1 in row spacing. Hardware pulse counters for the Z, X and Y steps. Needs chip revision 3.0 or newer |
 | THC board | Data link | SP3485 transceiver (C8963), 8-way screw terminal | Receives only, with termination and idle bias. Terminal numbers match the RJ45 pins of the enclosure’s keystone jack |
 | THC board | Arc OK input | ICPL-356 optocoupler (C42432283) | A 5 mA loop through the cutter’s contact |
 | Z interposer | Step and direction switch | 74HC157, C5609, hand-soldered | Pulled to the FluidNC side by a resistor |
@@ -576,7 +576,9 @@ The dev board takes 5 V from the 6-pack through a diode, so a USB cable on it ca
 - [ ] Enclosure: add a cable entry (keystone jack) for the Cat5 cable to the cutter board
 - [ ] Interposer: trim the cable header’s solder tails flush. In the model one dips about 0.4 mm into the capacitor behind the Z socket
 - [x] Pico firmware: written in Rust, tested on an emulated chip, not yet on a real one
-- [ ] ESP32 firmware, also in Rust: not written yet
+- [x] ESP32 firmware: written in Rust, tested on a simulated machine and an emulated chip, not yet on a real one
+- [ ] ESP32 firmware: Wi-Fi setup page. Until then, settings go over USB
+- [ ] Check that the on-hand ESP32 dev boards have chip revision 3.0 or newer (`espflash board-info`); the firmware does not start on older ones
 - [ ] On the first cutter board: check the optocoupler serial link’s edges with a scope at 9600 baud. On the first cuts: calibrate the voltage scale against a meter on the arc voltage port
 
 ## Phase 2: X extension and tube rotator

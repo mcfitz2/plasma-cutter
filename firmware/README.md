@@ -35,7 +35,7 @@ Y loses 19 mm because its switch trips about 10 mm before the stop, the axis bac
 - **After `G38.2`, go back with `G53 G0 Z#5063`** before setting zero. The torch does not stop where the switch closed.
 - **Set zero with `G10 L20 P1 Z-<switch travel>`.** Measure that travel on the real head; the example uses 1.0 mm.
 - **Give X and Y again after a probe.** Probing leaves them rounded to a motor step, and an arc straight after can fail with error 33.
-- **Height control:** `M62 P0` once the torch is moving at cut height, `M63 P0` after `M5`.
+- **Height control:** `M62 P0` once the torch is moving at cut height, `M63 P0` after `M5`. Then raise Z more than 8 mm before lowering or probing, or the height control reports a fault.
 - **Run jobs from the SD card.** Arc noise can drop a USB link in the middle of a cut.
 - **Plain ASCII only.**
 

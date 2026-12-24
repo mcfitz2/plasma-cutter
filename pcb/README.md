@@ -2,7 +2,7 @@
 
 Three small two-layer boards, drawn in KiCad and laid out for JLCPCB's cheapest options. The [design doc](../docs/design-doc.md) explains how the height control works.
 
-**Status: not built.** The schematics and layouts are finished, but no board has been ordered or tested. The Pico firmware is in [thc-firmware/](../thc-firmware/); the ESP32 firmware is not written.
+**Status: not built.** The schematics and layouts are finished, but no board has been ordered or tested. The firmware for the Pico and the ESP32 is in [thc-firmware/](../thc-firmware/).
 
 ![Cutter board in its printed box, lid off](../docs/images/cutter-board.jpg)
 
@@ -49,7 +49,7 @@ Use shielded cable. On the THC board, screw terminal J2 is numbered like the RJ4
 | 32, 33 | X step, Y step | 18 | Switch select |
 | 25, 26 | THC step, direction | 17, 16 | Status LED, RS-485 receive |
 
-Use a WROOM dev board. A WROVER uses GPIO 16 and 17 itself.
+Use a WROOM dev board with chip revision 3.0 or newer; the firmware does not start on older ones. A WROVER uses GPIO 16 and 17 itself.
 
 ## Mounting
 

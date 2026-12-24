@@ -1,4 +1,4 @@
-# Tests the height control firmware and runs the Pico program on an emulated RP2040.
+# Tests the height control firmware and runs both programs on emulated chips.
 name: Height control firmware
 
 on:
@@ -29,6 +29,12 @@ jobs:
           cargo fmt --check
           cargo clippy --locked --all-targets -- -D warnings
           cargo test --locked
+      - name: Height control logic, on a simulated machine
+        working-directory: thc-firmware/height-control
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
       - name: Pico firmware
         working-directory: thc-firmware/cutter-board
         run: |
@@ -40,3 +46,40 @@ jobs:
         run: |
           npm ci
           npm test
+
+  esp32:
+    name: Emulated ESP32
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ESPFLASH: https://github.com/esp-rs/espflash/releases/download/v4.7.0/espflash-x86_64-unknown-linux-gnu.zip
+      ESPFLASH_SHA256: 8ab3bafeb212ccb1d7a9c422936b9bc86f8b00fe2731053ed8ab875c8d2f0c4d
+      QEMU: https://github.com/espressif/qemu/releases/download/esp-develop-9.2.2-20261109/qemu-xtensa-softmmu-esp_develop_9.2.2_20261109-x86_64-linux-gnu.tar.xz
+      QEMU_SHA256: fbc3bffa9fa71192847969a627a584aabe2e86d85bed4902a096ff06c2b8a815
+    steps:
+      - uses: actions/checkout@v7
+      - uses: esp-rs/xtensa-toolchain@v1.7.0
+        with:
+          version: 1.100.0.0
+          buildtargets: esp32
+          override: false
+      - name: ESP32 firmware
+        working-directory: thc-firmware/thc-board
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --release -- -D warnings
+          cargo build --locked --release
+      - name: Install the emulator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgcrypt20 libglib2.0-0 libpixman-1-0 libsdl2-2.0-0 libslirp0
+          mkdir "$RUNNER_TEMP/tools" && cd "$RUNNER_TEMP/tools"
+          curl -fsSL -o espflash.zip "$ESPFLASH"
+          curl -fsSL -o qemu.tar.xz "$QEMU"
+          echo "$ESPFLASH_SHA256  espflash.zip" | sha256sum --check
+          echo "$QEMU_SHA256  qemu.tar.xz" | sha256sum --check
+          unzip -q espflash.zip && tar xf qemu.tar.xz
+          echo "$PWD" >> "$GITHUB_PATH"
+      - name: Run it on an emulated ESP32
+        working-directory: thc-firmware/thc-board
+        run: python3 sim/run.py "$RUNNER_TEMP/tools/qemu/bin/qemu-system-xtensa"
