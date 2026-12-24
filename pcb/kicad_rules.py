@@ -40,7 +40,6 @@ def refs(v):
 def self_test():
     """Break copies of the cutter board. If KiCad stays quiet, the check is not really running."""
     board, ok = 'cutter-board', True
-    ground = r'\(segment [^\n]*\(net (\d+)\)'
 
     def lose_no_connect(s):         # a pin that is neither wired nor marked unused
         i = s.index('(no_connect')
@@ -54,10 +53,11 @@ def self_test():
     def undriven_supply(s):         # power pins with nothing marked as feeding them
         return s.replace('(pin power_out line', '(pin passive line')
 
-    def short(s):                   # a track handed to another net while still touching its old one
-        nets = re.findall(ground, s)
-        other = next(n for n in nets if n != nets[0])
-        return re.sub(ground, lambda m: m.group(0).replace(f'(net {nets[0]})', f'(net {other})'), s, count=1)
+    def short(s):                   # a new track laid straight across two nets
+        found = re.findall(r'\(segment \(start ([\d.]+ [\d.]+)\).*?\(layer "F.Cu"\) \(net (\d+)\)', s)
+        a, net = found[0]
+        b = next(p for p, n in found if n != net)
+        return s.rstrip()[:-1] + f'  (segment (start {a}) (end {b}) (width 0.25) (layer "F.Cu") (net {net}))\n)\n'
 
     for what, kind, ext, edit in (('a pin left hanging', 'erc', 'kicad_sch', lose_no_connect),
                                   ('an undriven supply', 'erc', 'kicad_sch', undriven_supply),
