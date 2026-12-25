@@ -89,7 +89,7 @@ The machine:
 - Every size in the measuring table above.
 - FluidNC on the real 6-Pack: driver type, microstepping, motor directions, switch wiring, and that the torch relay stays off while the board starts.
 - Usable Y travel. The settings allow 590 mm (23.2 in), a little under the 24 in goal, to stay clear of the switch and the stop.
-- Stability. The last check put sideways tipping at about 20°. The tipping figures in the design doc were worked out with the cutter on the shelf, before it moved outside the left legs.
+- Stability. The design doc’s tipping figures were recalculated on 24 Dec 2026 with the cutter outside the left legs, from estimated weights. The worst is 12° backward with the table open. Every part in the Fusion model is set to steel, so don’t use Fusion’s own weights.
 - The T-slot cable tie holders. Print one and try it; the clip thickness is the parameter `tslot_clip_t`.
 
 The boards:
