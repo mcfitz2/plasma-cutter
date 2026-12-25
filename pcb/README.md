@@ -88,11 +88,41 @@ The schematics are generated from [generator/boards.py](generator/boards.py), an
 
 The second command needs KiCad 7, Java, xvfb and [Freerouting 1.9.0](https://github.com/freerouting/freerouting/releases/tag/v1.9.0). Routing can come out differently each time, so run the checks afterward. `boards.py` also resets the project files, so lay out every board again after running it. If you edit in KiCad instead, change `boards.py` to match, or the check against the generator will fail.
 
+## Bench testing with a signal generator
+
+The cutter board has four holes for small wire loops, bent from resistor leads, to clip probes onto.
+
+| Point | Connects to | Use |
+| --- | --- | --- |
+| TP1, TP2 | Divided arc voltage and its ground, on the arc side | Signal generator in |
+| TP3, TP4 | Serial data after the optocoupler and its ground, on the cable side | Scope |
+
+**Danger: only use these with the cutter unplugged and both J1 wires removed.** With the cutter connected, TP1 and TP2 are at arc voltage, and a scope or generator ground clip would tie the arc circuit to earth. Take the clips off and close the box before reconnecting the cutter.
+
+1. Power the board from the Cat5 side first, at 5 V.
+2. Set the generator for a high impedance load. In its 50 Ω setting it puts out twice what it shows. Check the output on the scope.
+3. Clip the generator to TP1 and its ground to TP2. The Pico sees the generator's voltage as an arc voltage 123 times as large:
+
+   | Generator | Reads as |
+   | --- | --- |
+   | 0.5 V | 61 V |
+   | 0.81 V | 100 V |
+   | 1.0 V | 123 V |
+   | 2.0 V | 246 V |
+   | 2.44 V | 300 V |
+
+4. Start with a steady voltage. To imitate a changing arc, use a slow sine wave, 10 Hz or less, with an offset that keeps it above 0 V. Below 0 V the board just reads zero; R12 limits the current, so ±2.5 V does no harm.
+5. Look at TP3 for the 9600 baud signal. It swings between 0 and 3.3 V, so use a ×10 probe if the scope's input stops at 2.5 V.
+
+This skips the ten 100 kΩ resistors. Check those with a meter: with the power off, J1 should measure about 1 MΩ across its two terminals.
+
+Don't use a 2.5 V generator for the step inputs on the THC board. They need about 2.5 V to read as high, which leaves no margin.
+
 ## Before ordering or powering up
 
 - [ ] Look over all three boards in KiCad
 - [ ] Choose the RJ45 jack, fuse, terminals and headers, which have no order numbers yet
 - [ ] Check stock of the isolated supply (H0505S-1WR3). Murata's MEJ1S0505SC has the same pin layout
 - [ ] Before soldering the Pico on, power the cutter board and check that `+5V_ISO` is between 4.5 and 5.5 V. Some small parts sit under the Pico and are hard to reach afterward
-- [ ] Test the 9600 baud link through the optocoupler on the bench
+- [ ] Test the 9600 baud link through the optocoupler on the bench, at TP3 and TP4
 - [ ] Trim the interposer cable header's solder tails flush. In the model one dips about 0.4 mm into the capacitor behind the Z socket

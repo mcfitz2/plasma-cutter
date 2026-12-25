@@ -38,6 +38,10 @@ class B(Sch):
     def LED(self, name, a, k):
         return self.add('Device:LED', self.ref('D'), name, {'A': a, 'K': k}, LED0603, 'C2286', rot=180)
 
+    def TP(self, ref, name, net):
+        return self.add('Connector:TestPoint', ref, name, {'1': net}, 'TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm', hand=True,
+                        mpn='Wire loop to clip onto, bent from a resistor lead')
+
     def reg33(self, vin, vout, gnd):
         self.add('Regulator_Linear:AMS1117-3.3', self.ref('U'), 'AMS1117-3.3', {'VI': vin, 'VO': vout, 'GND': gnd},
                  'Package_TO_SOT_SMD:SOT-223-3_TabPin2', 'C6186')
@@ -65,6 +69,9 @@ def cutter_board():
     s.R('8k2', 'ARC_DIV', 'GND_ISO'); s.C('47n', 'ARC_DIV', 'GND_ISO'); s.R('10k', 'ARC_DIV', 'ARC_ADC')
     s.add('Diode:BAV99', 'D1', 'BAV99', {'1': 'GND_ISO', '2': '+3V3_ISO', '3': 'ARC_ADC'},
           'Package_TO_SOT_SMD:SOT-23', 'C2500', mpn='BAV99')
+    s.newrow()
+    # bench test: a signal generator here stands in for the divided arc voltage; R12 protects the Pico
+    s.TP('TP1', 'TEST IN, 0 to 2.5 V', 'ARC_DIV'); s.TP('TP2', 'TEST GND', 'GND_ISO')
     s.end_block()
 
     s.block('Raspberry Pi Pico (ARC SIDE)', 'a',
@@ -101,6 +108,8 @@ def cutter_board():
           'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm', 'C8963', mpn='SP3485EN-L/TR')
     s.C('100n', '+3V3', 'GND')
     s.R('1k', '+3V3', 'LED_PWR_A'); s.LED('POWER', 'LED_PWR_A', 'GND')
+    s.newrow()
+    s.TP('TP3', 'SCOPE: SERIAL DATA', 'RS485_DI'); s.TP('TP4', 'SCOPE GND', 'GND')
     s.end_block()
 
     s.block('Connectors (cable side)', 'c',

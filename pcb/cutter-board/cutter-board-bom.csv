@@ -18,6 +18,10 @@ PICO PINS 21-40,J5,PinHeader_1x20_P2.54mm_Vertical,,"Raspberry Pi Pico, soldered
 470R,"R14,R17",R_0603_1608Metric,C23179,,JLCPCB SMT
 1k,R15,R_0603_1608Metric,C21190,,JLCPCB SMT
 0R,R16,R_0603_1608Metric,C21189,,do not fit
+"TEST IN, 0 to 2.5 V",TP1,TestPoint_THTPad_D1.5mm_Drill0.7mm,,"Wire loop to clip onto, bent from a resistor lead",hand-solder
+TEST GND,TP2,TestPoint_THTPad_D1.5mm_Drill0.7mm,,"Wire loop to clip onto, bent from a resistor lead",hand-solder
+SCOPE: SERIAL DATA,TP3,TestPoint_THTPad_D1.5mm_Drill0.7mm,,"Wire loop to clip onto, bent from a resistor lead",hand-solder
+SCOPE GND,TP4,TestPoint_THTPad_D1.5mm_Drill0.7mm,,"Wire loop to clip onto, bent from a resistor lead",hand-solder
 AMS1117-3.3,U1,SOT-223-3_TabPin2,C6186,,JLCPCB SMT
 H0505S-1WR3,U2,Converter_DCDC_muRata_MEJ1SxxxxSC_THT,C7500943,H0505S-1WR3 (Murata MEJ1S0505SC fits too),hand-solder
 LTV-817S,U3,SMDIP-4_W9.53mm_Clearance8mm,C109227,LTV-817S-TA1-C,JLCPCB SMT

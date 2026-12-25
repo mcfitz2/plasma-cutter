@@ -505,6 +505,7 @@ The board is drawn in KiCad and laid out for JLCPCB’s lowest-cost options.
 - Pin headers, sockets, screw terminals, the isolated supply, the fuse and the two processor boards are hand-soldered. The Z interposer is hand-soldered throughout, in 0805 parts, because its six small parts do not justify an assembly fee.
 - On the cutter board, the divider and processor sit on the arc side of an isolation barrier. At least 6 mm of bare board separates the two sides. Only power and data cross it.
 - The cutter board lives in a printed ASA box, 98 × 64 × 28 mm, held to the cutter’s foot face with VHB tape. Both cutter cables enter on one side and the Cat5 leaves on the other. The 2-way terminal block carries arc voltage, so never swap it with the 4-way one.
+- The cutter board has four test points for the bench, used only with the cutter unplugged. TP1 and TP2 take a 0 to 2.5 V signal generator in place of the divided arc voltage; TP3 and TP4 show the serial data on a scope. The steps are in the [board README](../pcb/README.md).
 - The 6-pack’s Vcc jumper stays at 3.3 V, so the interposer’s switch runs at the ESP32’s level.
 
 | Board | Function | Part | Notes |

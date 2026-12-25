@@ -90,6 +90,18 @@
   "dnp": false
  },
  {
+  "ref": "TP1",
+  "value": "TEST IN, 0 to 2.5 V",
+  "fp": "TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm",
+  "dnp": false
+ },
+ {
+  "ref": "TP2",
+  "value": "TEST GND",
+  "fp": "TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm",
+  "dnp": false
+ },
+ {
   "ref": "J2",
   "value": "PICO PINS 1-20",
   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical",
@@ -201,6 +213,18 @@
   "ref": "D3",
   "value": "POWER",
   "fp": "LED_SMD:LED_0603_1608Metric",
+  "dnp": false
+ },
+ {
+  "ref": "TP3",
+  "value": "SCOPE: SERIAL DATA",
+  "fp": "TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm",
+  "dnp": false
+ },
+ {
+  "ref": "TP4",
+  "value": "SCOPE GND",
+  "fp": "TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm",
   "dnp": false
  },
  {
