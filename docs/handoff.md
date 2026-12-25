@@ -8,7 +8,7 @@ Nothing has been built, ordered or wired.
 
 | Piece | State |
 | --- | --- |
-| Machine CAD | Finished in Fusion: "Fold-away plasma cutter", version 167 |
+| Machine CAD | Finished in Fusion: "Fold-away plasma cutter", version 168 |
 | Machine design check | Passed for full travel, folding, plates, screws and tipping, before the cutter board and its box were added |
 | Laser-cut and print files | **Not exported**, except one DXF (see [CAD files](#cad-files)) |
 | FluidNC settings | Written; pass the simulation in CI, never run on the real controller |
@@ -125,7 +125,7 @@ The boards:
 
 ## CAD files
 
-Board models are on the Mac in `~/Documents/THC boards 3D/`. The current ones are **THC cutter board rev G**, **THC board rev F** and **Z interposer rev E**. Older revisions there can be ignored.
+Board models are on the Mac in `~/Documents/THC boards 3D/`. The current ones are **THC cutter board rev G with test pins**, **THC board rev F** and **Z interposer rev E**. Older revisions there can be ignored.
 
 The only cut file so far is `Y carriage plate 5052 0.187in rev2.dxf`, in `~/Pictures/plasma-cutter-screenshots/`. Compare it with the model before using it. That folder also has pictures from the whole design; many show older versions.
 
@@ -144,21 +144,21 @@ Moving the machine in the model:
 Two leftovers were open in Fusion when this was written:
 
 - An extra "6-pack" window (version 2) that shows unsaved changes. Close it **without** saving.
-- The main assembly also shows unsaved changes. These are only view changes; version 167 has all the work.
+- The main assembly also shows unsaved changes. These are only view changes; version 168 has all the work.
 
 ### Exporting a board as STEP
 
-Export with `kicad-cli pcb export step --subst-models --user-origin 100x100mm`. Every board's top left corner is at (100, 100) mm, so the model lands with that corner at the origin. Three parts on the cutter board need a different model first, set on a copy of the board:
+Export with `kicad-cli pcb export step --subst-models --user-origin 100x100mm`. Every board's top left corner is at (100, 100) mm, so the model lands with that corner at the origin. KiCad 10 finds the other models only if the `${KICAD6_3DMODEL_DIR}` and `${KICAD7_3DMODEL_DIR}` in the copy are replaced with the real folder. Three parts on the cutter board need a different model first, set on a copy of the board:
 
 | Part | Model |
 | --- | --- |
 | J2 | `Raspberry Pi Pico R3 - official.step` from the folder above, offset (−1.61, −49.63, 3.04), rotated (−90, 0, 0). Keep the pin header model too |
 | J3 | KiCad's `Connector_RJ.3dshapes/RJ45_Amphenol_RJHSE538X` |
-| U2 | A plain 19.5 × 9.8 × 12.5 mm box; KiCad has no model for it |
+| U2 | A plain 19.5 × 9.8 × 12.5 mm box; KiCad has no model for it. Export "H0505S-1WR3" from the Fusion model |
 
 ## Fusion scripting: what went wrong before
 
-- `print()` output may not come back. Raising an exception with the data works, but **a script that raises undoes all its changes**. Read and write in separate scripts.
+- `print()` output may not come back. Raising an exception with the data works, but **a script that raises undoes all its changes**. Read and write in separate scripts, or write the results to a file.
 - **Save before opening another version of a file.** Opening an old version and closing it once closed the unsaved working copy too.
 - A script that times out has often finished. Check before running it again.
 - An open dialog in Fusion blocks scripts. Ask the user to press Esc.
