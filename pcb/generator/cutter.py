@@ -17,10 +17,10 @@ def build(src):
     b.place('J4', {'1': (5.5, 31.4), '4': (5.5, 46.4)})
     # divider strings, folded side by side: work lead on the top row, torch lead on the second
     for i in range(5):
-        b.two(f'R{i+1}', 13.0 + 3.6 * i, 3.9, 'NS'[i % 2]); b.two(f'R{i+6}', 13.0 + 3.6 * i, 10.7, 'NS'[i % 2])
+        b.two(f'R{i+1}', 12.0 + 3.6 * i, 3.9, 'NS'[i % 2]); b.two(f'R{i+6}', 12.5 + 3.6 * i, 10.7, 'NS'[i % 2])
     b.two('R11', 31.6, 7.0, 'S'); b.two('C1', 33.5, 7.0, 'S'); b.two('R12', 36.2, 6.4, 'E')
-    # bench test points, between the strings and the Pico: signal in and its ground
-    b.place('TP1', {'1': (29.83, 2.44)}); b.place('TP2', {'1': (29.83, 9.24)})
+    # bench test pins, between the strings and the Pico: signal in and its ground, far enough apart for alligator clips
+    b.place('TP1', {'1': (29.35, 2.44)}); b.place('TP2', {'1': (30.2, 10.3)})
     # Pico along the top, USB end to the right
     xr, y1, y2 = 81.2, 3.2, 20.98
     b.place('J2', {'1': (xr, y1), '20': (xr - 48.26, y1)})
@@ -55,19 +55,19 @@ def build(src):
     # measured voltage: straight under the Pico to pin 31 (ADC0)
     x12, y12 = b.padpos('R12', 2); xa, ya = b.padpos('J5', 11); x3, y3 = b.padpos('D1', 3)
     b.track('ARC_ADC', [(x12, y12), (x12 + 0.6, y12), (x12 + 0.6 + y3 - y12, y3), (x3, y3), (x3, ya - (xa - x3)), (xa, ya)], 0.3)
-    b.router_keepouts = [[(8.0, 0.8), (29.2, 0.8), (29.2, 14.6), (11.6, 14.6), (11.6, 17.6), (8.0, 17.6)]]
+    b.router_keepouts = [[(8.0, 0.8), (28.2, 0.8), (28.2, 14.6), (11.6, 14.6), (11.6, 17.6), (8.0, 17.6)]]
     b.keepout([(0, 19.0), (11.0, 19.0), (11.0, YB - 3.0), (W, YB - 3.0), (W, YB + 3.0), (0, YB + 3.0)], 'isolation barrier')
     b.zone('GND_ISO', [(31.0, 0), (W, 0), (W, YB - 3.1), (12.2, YB - 3.1), (12.2, 18.6), (15.6, 15.2), (31.0, 15.2)])
     b.zone('GND', [(0, YB + 3.1), (W, YB + 3.1), (W, H), (0, H)])
     b.text('ARC SIDE: up to 300 V', 56.5, 9.5, 1.2, bold=True); b.text('CABLE SIDE', 56, 54.6, 1.2, bold=True)
     b.text('ARC 300 V', 5.8, 20.6, 0.9); b.text('+ work', 8.4, 6.4, 0.8)
     b.text('THC CUTTER BOARD G', 25, 54.6, 1.0); b.text('USB: cutter unplugged only', 56.5, 12.0, 0.8)
-    b.text('TEST IN', 29.83, 5.85, 0.8, rot=90); b.text('DATA', 46.8, 39.1, 0.8); b.text('GND', 49.4, 43.4, 0.8)
+    b.text('TEST', 29.4, 6.9, 0.8, rot=90); b.text('GND', 30.2, 13.6, 0.8); b.text('DATA', 46.8, 39.9, 0.8); b.text('GND', 49.6, 43.4, 0.8)
     b.text('TS', 12.4, 34.0, 0.8, rot=90); b.text('OK', 12.4, 44.0, 0.8, rot=90)
     for x1, x2 in ((0.6, 11.0), (22.2, 25.0), (31.2, W - 0.6)): b.seg(pcbnew.F_SilkS, x1, YB, x2, YB, 0.3)
     b.text('TEST POINTS: CUTTER UNPLUGGED ONLY', 31, 50.2, 1.0, bold=True)
     b.tidy_refs()
-    b.fps['TP2'].Reference().SetPosition(V(29.83, 11.2))
+    b.fps['TP1'].Reference().SetPosition(V(29.4, 4.6)); b.fps['TP2'].Reference().SetPosition(V(30.2, 12.4))
     return b
 if __name__ == '__main__':
     b = build(sys.argv[1]); print(b.route(60)); print(b.finish())

@@ -90,29 +90,29 @@ The second command needs KiCad 7, Java, xvfb and [Freerouting 1.9.0](https://git
 
 ## Bench testing with a signal generator
 
-The cutter board has four holes for small wire loops, bent from resistor leads, to clip probes onto.
+The cutter board has four single header pins to clip onto. Each pair is at least 5 mm apart so alligator clips don't touch. Snap the pins off any 2.54 mm header strip.
 
 | Point | Connects to | Use |
 | --- | --- | --- |
 | TP1, TP2 | Divided arc voltage and its ground, on the arc side | Signal generator in |
 | TP3, TP4 | Serial data after the optocoupler and its ground, on the cable side | Scope |
 
-**Danger: only use these with the cutter unplugged and both J1 wires removed.** With the cutter connected, TP1 and TP2 are at arc voltage, and a scope or generator ground clip would tie the arc circuit to earth. Take the clips off and close the box before reconnecting the cutter.
+**Danger: only use these with the cutter unplugged and both J1 wires removed.** With the cutter connected, TP1 and TP2 are at arc voltage, and a clip would put arc voltage on the scope or generator, or tie the arc circuit to earth. Take the clips off and close the box before reconnecting the cutter.
 
 1. Power the board from the Cat5 side first, at 5 V.
-2. Set the generator for a high impedance load. In its 50 Ω setting it puts out twice what it shows. Check the output on the scope.
-3. Clip the generator to TP1 and its ground to TP2. The Pico sees the generator's voltage as an arc voltage 123 times as large:
+2. Check how the generator shows its output. The board is a light load, about 8 kΩ, so a generator with a 50 Ω output delivers nearly its full voltage whatever the load setting. The setting only changes the number on its screen. Set to High Z, the screen is right. Set to 50 Ω, the real voltage is twice what the screen shows. Measure it with the scope before connecting.
+3. Clip the generator to TP1 and its ground to TP2. The Pico sees the voltage as an arc voltage 123 times as large:
 
-   | Generator | Reads as |
-   | --- | --- |
-   | 0.5 V | 61 V |
-   | 0.81 V | 100 V |
-   | 1.0 V | 123 V |
-   | 2.0 V | 246 V |
-   | 2.44 V | 300 V |
+   | Real voltage at TP1 | Screen, High Z | Screen, 50 Ω | Reads as |
+   | --- | --- | --- | --- |
+   | 0.5 V | 0.5 V | 0.25 V | 61 V |
+   | 0.81 V | 0.81 V | 0.41 V | 100 V |
+   | 1.0 V | 1.0 V | 0.5 V | 123 V |
+   | 2.0 V | 2.0 V | 1.0 V | 246 V |
+   | 2.44 V | 2.44 V | 1.22 V | 300 V |
 
 4. Start with a steady voltage. To imitate a changing arc, use a slow sine wave, 10 Hz or less, with an offset that keeps it above 0 V. Below 0 V the board just reads zero; R12 limits the current, so ±2.5 V does no harm.
-5. Look at TP3 for the 9600 baud signal. It swings between 0 and 3.3 V, so use a ×10 probe if the scope's input stops at 2.5 V.
+5. Look at TP3 for the 9600 baud signal. It swings between 0 and 3.3 V. If the scope and generator are one instrument, their grounds are usually joined inside. Clipping to TP2 and TP4 together then bridges the isolation, which is fine on the bench and dangerous with the cutter connected.
 
 This skips the ten 100 kΩ resistors. Check those with a meter: with the power off, J1 should measure about 1 MΩ across its two terminals.
 

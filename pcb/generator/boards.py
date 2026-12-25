@@ -39,8 +39,8 @@ class B(Sch):
         return self.add('Device:LED', self.ref('D'), name, {'A': a, 'K': k}, LED0603, 'C2286', rot=180)
 
     def TP(self, ref, name, net):
-        return self.add('Connector:TestPoint', ref, name, {'1': net}, 'TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm', hand=True,
-                        mpn='Wire loop to clip onto, bent from a resistor lead')
+        return self.add('Connector:TestPoint', ref, name, {'1': net}, 'Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical', hand=True,
+                        mpn='One pin snapped off a 2.54 mm header strip')
 
     def reg33(self, vin, vout, gnd):
         self.add('Regulator_Linear:AMS1117-3.3', self.ref('U'), 'AMS1117-3.3', {'VI': vin, 'VO': vout, 'GND': gnd},
