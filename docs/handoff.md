@@ -46,8 +46,7 @@ Most of this waits on measuring real parts. Don't cut, print or order the affect
 
 1. **Order the boards.** First:
    - Look over all three in KiCad.
-   - Pick the RJ45 jack, fuse, terminals and headers. They have footprints but no order numbers.
-   - Check stock and price of the isolated supply again (H0505S-1WR3, JLCPCB C7500943). It is hand-soldered.
+   - Check stock again. Every part now has an order number; the hand-soldered ones are listed in [pcb/README.md](../pcb/README.md#parts-to-solder-by-hand).
    - Download `factory-files` from the latest Circuit boards run on GitHub. Nobody has opened these files yet, so check the Gerbers in a viewer, and check part rotations in JLCPCB's preview.
 2. **Check the ESP32 dev board:** `espflash board-info` must show chip revision 3.0 or newer. Then load the firmware and go through the checks in [thc-firmware/README.md](../thc-firmware/README.md#settings).
 3. **Bench test the first cutter board** before soldering the Pico on. `+5V_ISO` should be 4.5 to 5.5 V. Some small parts sit under the Pico and can't be reached afterward.

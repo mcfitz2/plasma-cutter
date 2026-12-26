@@ -12,6 +12,9 @@ RVAL = {'10k': 'C25804', '8k2': 'C25981', '1k': 'C21190', '100R': 'C22775', '2k2
         '4k7': 'C23162', '680R': 'C23228', '120R': 'C22787', '0R': 'C21189', '330R': 'C23138', '470R': 'C23179'}
 CVAL = {'100n': ('C14663', C0603), '47n': ('C1622', C0603), '1u': ('C15849', C0603),
         '10u': ('C15850', C0805), '22u': ('C45783', C0805)}
+# Hand-soldered parts, bought from LCSC. Hole patterns and pin sizes were checked against each maker's drawing.
+STRIP = 'C2895846'     # XFCN PZ254V-11-40P, 1x40 pin header strip, cut to length
+SOCKET19, SOCKET8 = 'C46595981', 'C46595973'   # XFCN PM254V-11-19-H85 and PM254V-11-08-H85
 
 
 class B(Sch):
@@ -39,7 +42,7 @@ class B(Sch):
         return self.add('Device:LED', self.ref('D'), name, {'A': a, 'K': k}, LED0603, 'C2286', rot=180)
 
     def TP(self, ref, name, net):
-        return self.add('Connector:TestPoint', ref, name, {'1': net}, 'Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical', hand=True,
+        return self.add('Connector:TestPoint', ref, name, {'1': net}, 'Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical', STRIP, hand=True,
                         mpn='One pin snapped off a 2.54 mm header strip')
 
     def reg33(self, vin, vout, gnd):
@@ -48,7 +51,8 @@ class B(Sch):
         self.C('10u', vin, gnd); self.C('22u', vout, gnd); self.C('100n', vout, gnd)
 
 
-RJ45 = dict(fp='Connector_RJ:RJ45_Amphenol_RJHSE5380', hand=True, mpn='Shielded RJ45 jack, no magnetics')
+RJ45 = dict(fp='Connector_RJ:RJ45_Amphenol_RJHSE5380', lcsc='C2683359', hand=True,
+            mpn='KH-RJ45-56-8P8C shielded RJ45 jack, no magnetics (Amphenol RJHSE5380 fits too)')
 
 
 def cutter_board():
@@ -58,8 +62,8 @@ def cutter_board():
     s.block('Arc voltage input (ARC SIDE, up to 300 V)', 'a',
             'J1 pin 1 = work lead (+), pin 2 = electrode (-). 500k in each leg, then 8.2k: about 123:1, 300 V reads 2.44 V.')
     s.add('Connector:Screw_Terminal_01x02', 'J1', 'ARC VOLTAGE', {'1': 'ARC_P', '2': 'ARC_N'},
-          'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal', hand=True,
-          mpn='2-way 5.0 mm screw terminal')
+          'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal', 'C8404', hand=True,
+          mpn='WJ126V-5.0-02P-14-00A, 2-way 5.0 mm screw terminal, rated 300 V')
     chain = ['ARC_P', 'RP1', 'RP2', 'RP3', 'RP4', 'ARC_DIV']
     for a, b in zip(chain, chain[1:]): s.R1206('100k', a, b, 'C17900')
     s.newrow()
@@ -119,7 +123,8 @@ def cutter_board():
     s.R('0R', 'SHIELD', 'GND', dnp=True)
     s.newrow()
     s.add('Connector:Screw_Terminal_01x04', 'J4', 'CUTTER 4-PIN PORT', {'1': 'TS_A', '2': 'TS_B', '3': 'AOK_A', '4': 'AOK_B'},
-          'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4_1x04_P5.00mm_Horizontal', hand=True, mpn='4-way 5.0 mm screw terminal')
+          'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4_1x04_P5.00mm_Horizontal', 'C2931152', hand=True,
+          mpn='WJ126V-5.0-04P-14-00A, 4-way 5.0 mm screw terminal')
     s.flag('+5V', 'GND')
     s.end_block()
     return s
@@ -134,7 +139,7 @@ def thc_board():
     s.add('Connector_Generic:Conn_01x12', 'J1', 'CNC I/O MODULE',
           {'1': 'GND', '2': None, '3': '+5V_MOD', '4': 'FN_ARC_OK', '5': 'FN_THC_EN', '6': 'FN_FAULT', '7': None,
            '8': None, '9': None, '10': None, '11': None, '12': 'GND'},
-          'Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical', hand=True, mpn='1x12 pin header, on the bottom side')
+          'Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical', lcsc=STRIP, hand=True, mpn='1x12 pin header, cut from a 40-pin strip, on the bottom side')
     s.R('1k', 'ARC_OK_N', 'FN_ARC_OK'); s.R('1k', 'FN_THC_EN', 'THC_EN'); s.R('10k', 'THC_EN', 'GND')
     s.R('1k', 'FAULT', 'FN_FAULT')
     s.flag('+5V_MOD', 'GND')
@@ -150,13 +155,13 @@ def thc_board():
             'Pairs: 1/2 RS-485, 3/6 arc OK, 4/5 torch start, 7/8 +5 V and ground. Terminal numbers are RJ45 pin numbers.')
     s.add('Connector:Screw_Terminal_01x08', 'J2', 'CAT5 TO CUTTER BOARD',
           {'1': 'RS485_A', '2': 'RS485_B', '3': 'AOK_A', '6': 'AOK_B', '4': 'TS_A', '5': 'TS_B', '7': '+5V_CABLE', '8': 'GND'},
-          'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-8-2.54_1x08_P2.54mm_Horizontal', hand=True,
-          mpn='8-way 2.54 mm screw terminal; terminal n = RJ45 pin n (wires from the keystone jack)')
-    s.add('Device:Polyfuse', 'F1', '500 mA', {'1': '+5V_MOD', '2': '+5V_CABLE'}, 'Fuse:Fuse_Bourns_MF-RHT050', '', rot=90, hand=True,
-          mpn='Radial resettable fuse, 500 mA hold (MF-R050 type)')
+          'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-8-2.54_1x08_P2.54mm_Horizontal', 'C474926', hand=True,
+          mpn='KF128-2.54-8P, 8-way 2.54 mm screw terminal; terminal n = RJ45 pin n (wires from the keystone jack)')
+    s.add('Device:Polyfuse', 'F1', '500 mA', {'1': '+5V_MOD', '2': '+5V_CABLE'}, 'Fuse:Fuse_Bourns_MF-RHT050', 'C208476', rot=90, hand=True,
+          mpn='Bourns MF-R050, radial resettable fuse, 500 mA hold')
     s.add('Connector:Screw_Terminal_01x02', 'J3', 'TORCH START IN', {'1': 'TS_A', '2': 'TS_B'},
-          'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal', hand=True,
-          mpn='2-way 2.54 mm screw terminal (from relay module and E-stop contact)')
+          'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal', 'C474920', hand=True,
+          mpn='KF128-2.54-2P, 2-way 2.54 mm screw terminal (from relay module and E-stop contact)')
     s.end_block()
 
     s.block('RS-485 receiver', 'b', 'Receive only. R bias holds the line idle when the cable is unplugged.')
@@ -180,7 +185,7 @@ def thc_board():
     s.add('Connector_Generic:Conn_01x09', 'J4', 'RIBBON',
           {'1': 'GND', '2': 'RB_FN_Z_STEP', '3': 'RB_FN_Z_DIR', '4': 'RB_THC_STEP', '5': 'RB_THC_DIR',
            '6': 'RB_SEL', '7': 'RB_SEL_RB', '8': 'RB_X_STEP', '9': 'RB_Y_STEP'},
-          'Connector_PinHeader_2.54mm:PinHeader_1x09_P2.54mm_Vertical', hand=True, mpn='1x9 pin header')
+          'Connector_PinHeader_2.54mm:PinHeader_1x09_P2.54mm_Vertical', lcsc=STRIP, hand=True, mpn='1x9 pin header, cut from a 40-pin strip')
     s.newrow()
     for a, b in (('RB_FN_Z_STEP', 'FN_Z_STEP'), ('RB_FN_Z_DIR', 'FN_Z_DIR'), ('RB_X_STEP', 'X_STEP'),
                  ('RB_Y_STEP', 'Y_STEP'), ('RB_SEL_RB', 'SEL_RB')):
@@ -198,7 +203,7 @@ def thc_board():
     right = {'1': 'GND', '2': None, '3': 'SCL', '4': None, '5': None, '6': 'SDA', '7': 'GND', '8': 'FAULT', '9': 'SEL',
              '10': None, '11': 'LED_ST', '12': 'RS485_RX', '13': None, '14': None, '15': None, '16': None, '17': None,
              '18': None, '19': None}
-    skt = dict(fp='Connector_PinSocket_2.54mm:PinSocket_1x19_P2.54mm_Vertical', hand=True, mpn='1x19 socket (fit one row per side)')
+    skt = dict(fp='Connector_PinSocket_2.54mm:PinSocket_1x19_P2.54mm_Vertical', lcsc=SOCKET19, hand=True, mpn='1x19 socket (fit one row per side)')
     s.add('Connector_Generic:Conn_01x19', 'J8', 'DEVKIT LEFT', left, **skt)
     s.add('Connector_Generic:Conn_01x19', 'J9', 'LEFT, NARROW BOARD', left, **skt)
     s.add('Connector_Generic:Conn_01x19', 'J10', 'DEVKIT RIGHT', right, **skt)
@@ -208,7 +213,7 @@ def thc_board():
 
     s.block('Display header', 'c')
     s.add('Connector_Generic:Conn_01x04', 'J6', 'I2C DISPLAY (optional)', {'1': '+3V3', '2': 'GND', '3': 'SDA', '4': 'SCL'},
-          'Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical', hand=True, mpn='1x4 pin header')
+          'Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical', lcsc=STRIP, hand=True, mpn='1x4 pin header, cut from a 40-pin strip')
     s.R('4k7', '+3V3', 'SDA'); s.R('4k7', '+3V3', 'SCL')
     s.end_block()
     return s
@@ -220,8 +225,8 @@ def z_interposer():
     rowA_in = {'1': 'EN', '2': 'MS1', '3': 'MS2', '4': 'MS3_CS', '5': 'RST', '6': 'SLP', '7': 'FN_Z_STEP', '8': 'FN_Z_DIR'}
     rowA_out = dict(rowA_in, **{'7': 'DRV_STEP', '8': 'DRV_DIR'})
     rowB = {'1': 'VMOT', '2': 'GND', '3': 'M_2B', '4': 'M_2A', '5': 'M_1A', '6': 'M_1B', '7': 'VDD', '8': 'GND'}
-    pin = dict(fp='Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical', hand=True, mpn='1x8 pin header, on the bottom side')
-    skt = dict(fp='Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical', hand=True, mpn='1x8 socket, on the top side')
+    pin = dict(fp='Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical', lcsc=STRIP, hand=True, mpn='1x8 pin header, cut from a 40-pin strip, on the bottom side')
+    skt = dict(fp='Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical', lcsc=SOCKET8, hand=True, mpn='1x8 socket, on the top side')
 
     s.block('Down to the 6-pack Z motor socket', 'a', 'Pin numbers follow the 6-pack schematic (J13 signal row, J14 power row).')
     s.add('Connector_Generic:Conn_01x08', 'J1', '6-PACK SIGNAL ROW', rowA_in, **pin)
@@ -242,21 +247,21 @@ def z_interposer():
            'VCC': 'VDD', 'GND': 'GND'},
           'Package_SO:SOIC-16_3.9x9.9mm_P1.27mm', 'C5609', mpn='74HC157D,653', hand=True)
     h = dict(fp='Resistor_SMD:R_0805_2012Metric', rot=90, hand=True)
-    s.add('Device:C', 'C1', '100n', {'1': 'VDD', '2': 'GND'}, 'Capacitor_SMD:C_0805_2012Metric', rot=90, hand=True, mpn='100 nF 0805')
+    s.add('Device:C', 'C1', '100n', {'1': 'VDD', '2': 'GND'}, 'Capacitor_SMD:C_0805_2012Metric', 'C49678', rot=90, hand=True, mpn='100 nF 0805')
     s.newrow()
-    s.add('Device:R', 'R1', '10k', {'1': 'SEL', '2': 'GND'}, mpn='10k 0805', **h)
-    s.add('Device:R', 'R2', '47k', {'1': 'THC_STEP', '2': 'GND'}, mpn='47k 0805', **h)
-    s.add('Device:R', 'R3', '47k', {'1': 'THC_DIR', '2': 'GND'}, mpn='47k 0805', **h)
-    s.add('Device:R', 'R4', '1k', {'1': 'SEL', '2': 'SEL_RB'}, mpn='1k 0805', **h)
+    s.add('Device:R', 'R1', '10k', {'1': 'SEL', '2': 'GND'}, lcsc='C17414', mpn='10k 0805', **h)
+    s.add('Device:R', 'R2', '47k', {'1': 'THC_STEP', '2': 'GND'}, lcsc='C17713', mpn='47k 0805', **h)
+    s.add('Device:R', 'R3', '47k', {'1': 'THC_DIR', '2': 'GND'}, lcsc='C17713', mpn='47k 0805', **h)
+    s.add('Device:R', 'R4', '1k', {'1': 'SEL', '2': 'SEL_RB'}, lcsc='C17513', mpn='1k 0805', **h)
     s.end_block()
 
     s.block('9-wire cable to the THC board and X/Y step taps', 'b', 'Same pin order as J4 on the THC board. A single row keeps the board clear of the 6-pack capacitors.')
     s.add('Connector_Generic:Conn_01x09', 'J5', 'RIBBON',
           {'1': 'GND', '2': 'FN_Z_STEP', '3': 'FN_Z_DIR', '4': 'THC_STEP', '5': 'THC_DIR', '6': 'SEL',
            '7': 'SEL_RB', '8': 'X_STEP', '9': 'Y_STEP'},
-          'Connector_PinHeader_2.54mm:PinHeader_1x09_P2.54mm_Vertical', hand=True, mpn='1x9 pin header')
+          'Connector_PinHeader_2.54mm:PinHeader_1x09_P2.54mm_Vertical', lcsc=STRIP, hand=True, mpn='1x9 pin header, cut from a 40-pin strip')
     s.add('Connector_Generic:Conn_01x03', 'J6', 'X/Y STEP TAPS', {'1': 'X_STEP', '2': 'Y_STEP', '3': 'GND'},
-          'Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical', hand=True, mpn='1x3 pin header')
+          'Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical', lcsc=STRIP, hand=True, mpn='1x3 pin header, cut from a 40-pin strip')
     s.end_block()
     return s
 

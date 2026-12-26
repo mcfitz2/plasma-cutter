@@ -519,7 +519,7 @@ The board is drawn in KiCad and laid out for JLCPCB’s lowest-cost options.
 | THC board | Arc OK input | ICPL-356 optocoupler (C42432283) | A 5 mA loop through the cutter’s contact |
 | Z interposer | Step and direction switch | 74HC157, C5609, hand-soldered | Pulled to the FluidNC side by a resistor |
 
-JLCPCB places the surface-mount parts on the cutter board and THC board; each assembled design costs about $10 in setup and stencil fees before parts. Every part it places is on its basic or no-fee list. The isolated supply, RJ45 jack, fuse, terminals, headers and the interposer’s parts are bought separately; the RJ45 jack, fuse, terminals and headers still need order numbers.
+JLCPCB places the surface-mount parts on the cutter board and THC board; each assembled design costs about $10 in setup and stencil fees before parts. Every part it places is on its basic or no-fee list. The isolated supply, RJ45 jack, fuse, terminals, headers and the interposer’s parts are bought separately from LCSC, for about $15 before shipping. Every part has an order number in the parts lists.
 
 Each number below was matched to its JLCPCB part page for value, rating and package on 23 Dec 2026. Check stock again when ordering.
 

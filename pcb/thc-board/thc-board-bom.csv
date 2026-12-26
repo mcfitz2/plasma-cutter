@@ -3,15 +3,15 @@ Comment,Designator,Footprint,LCSC,MPN,Assembly
 100n,"C3,C4",C_0603_1608Metric,C14663,,JLCPCB SMT
 B5819W,D1,D_SOD-123,C8598,,JLCPCB SMT
 STATUS,D2,LED_0603_1608Metric,C2286,,JLCPCB SMT
-500 mA,F1,Fuse_Bourns_MF-RHT050,,"Radial resettable fuse, 500 mA hold (MF-R050 type)",hand-solder
-CNC I/O MODULE,J1,PinHeader_1x12_P2.54mm_Vertical,,"1x12 pin header, on the bottom side",hand-solder
-CAT5 TO CUTTER BOARD,J2,"TerminalBlock_Phoenix_MPT-0,5-8-2.54_1x08_P2.54mm_Horizontal",,8-way 2.54 mm screw terminal; terminal n = RJ45 pin n (wires from the keystone jack),hand-solder
-TORCH START IN,J3,"TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal",,2-way 2.54 mm screw terminal (from relay module and E-stop contact),hand-solder
-RIBBON,J4,PinHeader_1x09_P2.54mm_Vertical,,1x9 pin header,hand-solder
-I2C DISPLAY (optional),J6,PinHeader_1x04_P2.54mm_Vertical,,1x4 pin header,hand-solder
-DEVKIT LEFT,J8,PinSocket_1x19_P2.54mm_Vertical,,1x19 socket (fit one row per side),hand-solder
-"LEFT, NARROW BOARD",J9,PinSocket_1x19_P2.54mm_Vertical,,1x19 socket (fit one row per side),hand-solder
-DEVKIT RIGHT,J10,PinSocket_1x19_P2.54mm_Vertical,,1x19 socket (fit one row per side),hand-solder
+500 mA,F1,Fuse_Bourns_MF-RHT050,C208476,"Bourns MF-R050, radial resettable fuse, 500 mA hold",hand-solder
+CNC I/O MODULE,J1,PinHeader_1x12_P2.54mm_Vertical,C2895846,"1x12 pin header, cut from a 40-pin strip, on the bottom side",hand-solder
+CAT5 TO CUTTER BOARD,J2,"TerminalBlock_Phoenix_MPT-0,5-8-2.54_1x08_P2.54mm_Horizontal",C474926,"KF128-2.54-8P, 8-way 2.54 mm screw terminal; terminal n = RJ45 pin n (wires from the keystone jack)",hand-solder
+TORCH START IN,J3,"TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal",C474920,"KF128-2.54-2P, 2-way 2.54 mm screw terminal (from relay module and E-stop contact)",hand-solder
+RIBBON,J4,PinHeader_1x09_P2.54mm_Vertical,C2895846,"1x9 pin header, cut from a 40-pin strip",hand-solder
+I2C DISPLAY (optional),J6,PinHeader_1x04_P2.54mm_Vertical,C2895846,"1x4 pin header, cut from a 40-pin strip",hand-solder
+DEVKIT LEFT,J8,PinSocket_1x19_P2.54mm_Vertical,C46595981,1x19 socket (fit one row per side),hand-solder
+"LEFT, NARROW BOARD",J9,PinSocket_1x19_P2.54mm_Vertical,C46595981,1x19 socket (fit one row per side),hand-solder
+DEVKIT RIGHT,J10,PinSocket_1x19_P2.54mm_Vertical,C46595981,1x19 socket (fit one row per side),hand-solder
 1k,"R1,R2,R4,R19",R_0603_1608Metric,C21190,,JLCPCB SMT
 10k,"R3,R9,R18",R_0603_1608Metric,C25804,,JLCPCB SMT
 120R,R5,R_0603_1608Metric,C22787,,JLCPCB SMT

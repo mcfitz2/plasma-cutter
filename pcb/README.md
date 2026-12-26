@@ -118,11 +118,33 @@ This skips the ten 100 kΩ resistors. Check those with a meter: with the power o
 
 Don't use a 2.5 V generator for the step inputs on the THC board. They need about 2.5 V to read as high, which leaves no margin.
 
+## Parts to solder by hand
+
+Buy these from LCSC. The order numbers are also in the parts lists. One set for all three boards costs about $15 before shipping, counting minimum quantities (prices from 2026-12-25).
+
+| Part | Order number | Needed |
+| --- | --- | --- |
+| RJ45 jack, KH-RJ45-56-8P8C | C2683359 | 1 |
+| 2-way 5 mm terminal, WJ126V-5.0 (cutter board J1, arc voltage) | C8404 | 1 |
+| 4-way 5 mm terminal, WJ126V-5.0 | C2931152 | 1 |
+| 8-way 2.54 mm terminal, KF128-2.54 | C474926 | 1 |
+| 2-way 2.54 mm terminal, KF128-2.54 | C474920 | 1 |
+| Resettable fuse, Bourns MF-R050 | C208476 | 1 |
+| Isolated supply, H0505S-1WR3 (Murata's MEJ1S0505SC has the same pin layout) | C7500943 | 1 |
+| 40-pin header strip, cut to length | C2895846 | 3, including 40 pins for the Pico |
+| 1x19 socket | C46595981 | 2 |
+| 1x8 socket | C46595973 | 2 |
+| Interposer: 74HC157D, SOIC-16 | C5609 | 1 |
+| Interposer: 100 nF, 10k, 47k and 1k, all 0805 | C49678, C17414, C17713, C17513 | 1, 1, 2, 1 |
+
+- **RJ45:** most jacks don't fit. This one matches the board's holes to within 0.1 mm on its drawing. The Amphenol RJHSE5380 the board was drawn for also fits, but LCSC has none.
+- **J1 carries arc voltage, up to about 300 V.** The WJ126V's drawing rates it for 300 V (UL) and 400 V (IEC). Don't swap in a similar-looking terminal without checking: the DB301V, for example, is listed at 300 V, but its drawing says 250 V.
+
 ## Before ordering or powering up
 
 - [ ] Look over all three boards in KiCad
-- [ ] Choose the RJ45 jack, fuse, terminals and headers, which have no order numbers yet
-- [ ] Check stock of the isolated supply (H0505S-1WR3). Murata's MEJ1S0505SC has the same pin layout
+- [ ] Check stock again on the day. Lowest on 2026-12-25: 1x19 sockets (260), isolated supply (331), 4-way and 8-way terminals (840 each)
+- [ ] Fit the RJ45 jack and screw terminals on the bare boards before soldering anything. Their sizes were checked on the makers' drawings, not on real parts
 - [ ] Before soldering the Pico on, power the cutter board and check that `+5V_ISO` is between 4.5 and 5.5 V. Some small parts sit under the Pico and are hard to reach afterward
 - [ ] Test the 9600 baud link through the optocoupler on the bench, at TP3 and TP4
 - [ ] Trim the interposer cable header's solder tails flush. In the model one dips about 0.4 mm into the capacitor behind the Z socket

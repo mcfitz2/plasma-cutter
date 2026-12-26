@@ -6,10 +6,10 @@ Comment,Designator,Footprint,LCSC,MPN,Assembly
 BAV99,D1,SOT-23,C2500,BAV99,JLCPCB SMT
 B5819W,D2,D_SOD-123,C8598,,JLCPCB SMT
 POWER,D3,LED_0603_1608Metric,C2286,,JLCPCB SMT
-ARC VOLTAGE,J1,"TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal",,2-way 5.0 mm screw terminal,hand-solder
+ARC VOLTAGE,J1,"TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal",C8404,"WJ126V-5.0-02P-14-00A, 2-way 5.0 mm screw terminal, rated 300 V",hand-solder
 PICO PINS 1-20,J2,PinHeader_1x20_P2.54mm_Vertical,,"Raspberry Pi Pico, soldered on (on hand)",hand-solder
-CAT5 TO THC BOARD,J3,RJ45_Amphenol_RJHSE5380,,"Shielded RJ45 jack, no magnetics",hand-solder
-CUTTER 4-PIN PORT,J4,"TerminalBlock_Phoenix_MKDS-1,5-4_1x04_P5.00mm_Horizontal",,4-way 5.0 mm screw terminal,hand-solder
+CAT5 TO THC BOARD,J3,RJ45_Amphenol_RJHSE5380,C2683359,"KH-RJ45-56-8P8C shielded RJ45 jack, no magnetics (Amphenol RJHSE5380 fits too)",hand-solder
+CUTTER 4-PIN PORT,J4,"TerminalBlock_Phoenix_MKDS-1,5-4_1x04_P5.00mm_Horizontal",C2931152,"WJ126V-5.0-04P-14-00A, 4-way 5.0 mm screw terminal",hand-solder
 PICO PINS 21-40,J5,PinHeader_1x20_P2.54mm_Vertical,,"Raspberry Pi Pico, soldered on (on hand)",hand-solder
 100k,"R1,R2,R3,R4,R5,R6,R7,R8,R9,R10",R_1206_3216Metric,C17900,,JLCPCB SMT
 8k2,R11,R_0603_1608Metric,C25981,,JLCPCB SMT
@@ -18,10 +18,10 @@ PICO PINS 21-40,J5,PinHeader_1x20_P2.54mm_Vertical,,"Raspberry Pi Pico, soldered
 470R,"R14,R17",R_0603_1608Metric,C23179,,JLCPCB SMT
 1k,R15,R_0603_1608Metric,C21190,,JLCPCB SMT
 0R,R16,R_0603_1608Metric,C21189,,do not fit
-"TEST IN, 0 to 2.5 V",TP1,PinHeader_1x01_P2.54mm_Vertical,,One pin snapped off a 2.54 mm header strip,hand-solder
-TEST GND,TP2,PinHeader_1x01_P2.54mm_Vertical,,One pin snapped off a 2.54 mm header strip,hand-solder
-SCOPE: SERIAL DATA,TP3,PinHeader_1x01_P2.54mm_Vertical,,One pin snapped off a 2.54 mm header strip,hand-solder
-SCOPE GND,TP4,PinHeader_1x01_P2.54mm_Vertical,,One pin snapped off a 2.54 mm header strip,hand-solder
+"TEST IN, 0 to 2.5 V",TP1,PinHeader_1x01_P2.54mm_Vertical,C2895846,One pin snapped off a 2.54 mm header strip,hand-solder
+TEST GND,TP2,PinHeader_1x01_P2.54mm_Vertical,C2895846,One pin snapped off a 2.54 mm header strip,hand-solder
+SCOPE: SERIAL DATA,TP3,PinHeader_1x01_P2.54mm_Vertical,C2895846,One pin snapped off a 2.54 mm header strip,hand-solder
+SCOPE GND,TP4,PinHeader_1x01_P2.54mm_Vertical,C2895846,One pin snapped off a 2.54 mm header strip,hand-solder
 AMS1117-3.3,U1,SOT-223-3_TabPin2,C6186,,JLCPCB SMT
 H0505S-1WR3,U2,Converter_DCDC_muRata_MEJ1SxxxxSC_THT,C7500943,H0505S-1WR3 (Murata MEJ1S0505SC fits too),hand-solder
 LTV-817S,U3,SMDIP-4_W9.53mm_Clearance8mm,C109227,LTV-817S-TA1-C,JLCPCB SMT

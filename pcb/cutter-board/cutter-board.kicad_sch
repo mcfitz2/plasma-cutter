@@ -1208,7 +1208,8 @@
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "" (at 34.29 38.1 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "2-way 5.0 mm screw terminal"
+    (property "LCSC" "C8404" (at 34.29 38.1 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "WJ126V-5.0-02P-14-00A, 2-way 5.0 mm screw terminal, rated 300 V"
       (at 34.29 38.1 0)
       (effects (font (size 1.27 1.27)) hide)
     )
@@ -1863,6 +1864,7 @@
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "" (at 22.86 129.54 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C2895846" (at 22.86 129.54 0) (effects (font (size 1.27 1.27)) hide))
     (property "MPN" "One pin snapped off a 2.54 mm header strip"
       (at 22.86 129.54 0)
       (effects (font (size 1.27 1.27)) hide)
@@ -1904,6 +1906,7 @@
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "" (at 48.26 129.54 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C2895846" (at 48.26 129.54 0) (effects (font (size 1.27 1.27)) hide))
     (property "MPN" "One pin snapped off a 2.54 mm header strip"
       (at 48.26 129.54 0)
       (effects (font (size 1.27 1.27)) hide)
@@ -3113,6 +3116,7 @@
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "" (at 156.21 200.66 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C2895846" (at 156.21 200.66 0) (effects (font (size 1.27 1.27)) hide))
     (property "MPN" "One pin snapped off a 2.54 mm header strip"
       (at 156.21 200.66 0)
       (effects (font (size 1.27 1.27)) hide)
@@ -3154,6 +3158,7 @@
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "" (at 180.34 200.66 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C2895846" (at 180.34 200.66 0) (effects (font (size 1.27 1.27)) hide))
     (property "MPN" "One pin snapped off a 2.54 mm header strip"
       (at 180.34 200.66 0)
       (effects (font (size 1.27 1.27)) hide)
@@ -3212,7 +3217,8 @@
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "" (at 297.18 49.53 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "Shielded RJ45 jack, no magnetics"
+    (property "LCSC" "C2683359" (at 297.18 49.53 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "KH-RJ45-56-8P8C shielded RJ45 jack, no magnetics (Amphenol RJHSE5380 fits too)"
       (at 297.18 49.53 0)
       (effects (font (size 1.27 1.27)) hide)
     )
@@ -3383,7 +3389,8 @@
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "" (at 302.26 85.09 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "4-way 5.0 mm screw terminal"
+    (property "LCSC" "C2931152" (at 302.26 85.09 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "WJ126V-5.0-04P-14-00A, 4-way 5.0 mm screw terminal"
       (at 302.26 85.09 0)
       (effects (font (size 1.27 1.27)) hide)
     )

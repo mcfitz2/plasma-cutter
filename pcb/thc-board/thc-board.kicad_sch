@@ -1329,7 +1329,8 @@
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "" (at 39.37 50.8 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "1x12 pin header, on the bottom side"
+    (property "LCSC" "C2895846" (at 39.37 50.8 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "1x12 pin header, cut from a 40-pin strip, on the bottom side"
       (at 39.37 50.8 0)
       (effects (font (size 1.27 1.27)) hide)
     )
@@ -1870,7 +1871,8 @@
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "" (at 39.37 166.37 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "8-way 2.54 mm screw terminal; terminal n = RJ45 pin n (wires from the keystone jack)"
+    (property "LCSC" "C474926" (at 39.37 166.37 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "KF128-2.54-8P, 8-way 2.54 mm screw terminal; terminal n = RJ45 pin n (wires from the keystone jack)"
       (at 39.37 166.37 0)
       (effects (font (size 1.27 1.27)) hide)
     )
@@ -1982,7 +1984,8 @@
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "" (at 78.74 157.48 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "Radial resettable fuse, 500 mA hold (MF-R050 type)"
+    (property "LCSC" "C208476" (at 78.74 157.48 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "Bourns MF-R050, radial resettable fuse, 500 mA hold"
       (at 78.74 157.48 0)
       (effects (font (size 1.27 1.27)) hide)
     )
@@ -2034,7 +2037,8 @@
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "" (at 111.76 158.75 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "2-way 2.54 mm screw terminal (from relay module and E-stop contact)"
+    (property "LCSC" "C474920" (at 111.76 158.75 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "KF128-2.54-2P, 2-way 2.54 mm screw terminal (from relay module and E-stop contact)"
       (at 111.76 158.75 0)
       (effects (font (size 1.27 1.27)) hide)
     )
@@ -2617,7 +2621,11 @@
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "" (at 176.53 168.91 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "1x9 pin header" (at 176.53 168.91 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C2895846" (at 176.53 168.91 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "1x9 pin header, cut from a 40-pin strip"
+      (at 176.53 168.91 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
     (property "Assembly" "hand-solder" (at 176.53 168.91 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid "c3137770-ff45-4a38-b17b-de061b44cd7d"))
     (pin "2" (uuid "be8eb4c8-a8a9-487c-a102-bb807744f327"))
@@ -3138,6 +3146,7 @@
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "" (at 307.34 60.96 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C46595981" (at 307.34 60.96 0) (effects (font (size 1.27 1.27)) hide))
     (property "MPN" "1x19 socket (fit one row per side)"
       (at 307.34 60.96 0)
       (effects (font (size 1.27 1.27)) hide)
@@ -3314,6 +3323,7 @@
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "" (at 340.36 60.96 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C46595981" (at 340.36 60.96 0) (effects (font (size 1.27 1.27)) hide))
     (property "MPN" "1x19 socket (fit one row per side)"
       (at 340.36 60.96 0)
       (effects (font (size 1.27 1.27)) hide)
@@ -3490,6 +3500,7 @@
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "" (at 379.73 60.96 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C46595981" (at 379.73 60.96 0) (effects (font (size 1.27 1.27)) hide))
     (property "MPN" "1x19 socket (fit one row per side)"
       (at 379.73 60.96 0)
       (effects (font (size 1.27 1.27)) hide)
@@ -3737,7 +3748,11 @@
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "" (at 302.26 130.81 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "1x4 pin header" (at 302.26 130.81 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C2895846" (at 302.26 130.81 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "1x4 pin header, cut from a 40-pin strip"
+      (at 302.26 130.81 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
     (property "Assembly" "hand-solder" (at 302.26 130.81 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid "58c16885-88d1-42fc-a155-391b1f787bd1"))
     (pin "2" (uuid "3adbbe00-82bf-4dfc-ad83-62ba24d03eb9"))
