@@ -8,6 +8,8 @@ Rust firmware for the [torch height control boards](../pcb/). It has never run o
 | [arc-link/](arc-link/) | The voltage math and the serial frames, shared by both boards | Written and tested |
 | [height-control/](height-control/) | The height control itself, without any hardware: when to take over Z, how far to move, when to stop | Written, passes on a simulated machine |
 | [thc-board/](thc-board/) | ESP32 firmware: connects the height control to the pins | Written, starts on an emulated chip |
+| [cutter-model/](cutter-model/) | A pretend plasma cutter, without any hardware, for the bench fixture | Written and tested |
+| [fake-cutter/](fake-cutter/) | ESP32 firmware for the [fake cutter board](../pcb/#bench-testing-the-whole-chain-with-the-fake-cutter), and the laptop test script | Written, starts on an emulated chip |
 
 ## What the Pico does
 
@@ -77,6 +79,8 @@ The other starting values are guesses until the first cuts.
     (cd thc-firmware/cutter-board/sim && npm ci && npm test)
     (cd thc-firmware/height-control && cargo test)
     (cd thc-firmware/thc-board && cargo build --release && python3 sim/run.py path/to/qemu-system-xtensa)
+    (cd thc-firmware/cutter-model && cargo test)
+    (cd thc-firmware/fake-cutter && cargo build --release && python3 sim/run.py path/to/qemu-system-xtensa)
 
 The third one runs the real program on an emulated RP2040. It sets the converter input and checks the serial output, a failed converter, a stuck converter and the pin settings.
 
@@ -87,6 +91,45 @@ The last one starts the real ESP32 program on [Espressif's emulator](https://git
 GitHub runs all of them.
 
 The emulators can't check the optocoupler, electrical noise or the accuracy of the real converter.
+
+## The fake cutter
+
+The [fake cutter board](../pcb/#bench-testing-the-whole-chain-with-the-fake-cutter) stands in for the plasma cutter on the bench. **Use it only with the plasma cutter unplugged from the cutter board.**
+
+Load its program like the THC board's, from `thc-firmware/fake-cutter`. It starts out behaving like a cutter: the arc OK contact closes 0.4 s after the torch start loop, and the voltage follows the torch height. Its light blinks slowly with the arc off and stays on with it on.
+
+Type commands on its USB serial port, at 115200 baud:
+
+| Command | What it does |
+| --- | --- |
+| `status`, `watch` | Show the state once, or 10 times a second |
+| `show`, `set NAME VALUE` | List or change the settings. Nothing is saved |
+| `arc on`, `arc off` | Close or open arc OK by hand |
+| `volts VALUE` | Hold one arc voltage by hand |
+| `auto` | Go back to behaving like a cutter |
+| `zero` | Call this Z position and encoder count 0 |
+
+A status line looks like this. `torch` and `plate` are in mm since the arc lit, and `gap` is the difference: a working height control keeps it near zero.
+
+    t=12345 mode=auto trigger=1 arc=1 volts=120.4 z=-37 torch=-0.231 plate=-0.280 gap=+0.049 enc=0
+
+`z_steps` and `up_level` must match the THC board's settings. `trim` corrects the voltage after comparing it with a meter at TP1 (100 V should be 0.813 V there).
+
+**The laptop test** checks the chain one link at a time and stops at the first failure:
+
+    pip install pyserial
+    python3 thc-firmware/fake-cutter/bench/bench_test.py --fixture PORT --thc PORT --fluidnc PORT
+
+| Ports given | What it checks |
+| --- | --- |
+| `--fixture` only | The fake cutter answers |
+| `--thc` too | 60 to 200 V arrives at the THC board within 8%, and so does arc OK |
+| `--fluidnc` too | `M3` closes the torch start loop and FluidNC sees arc OK. A 2 mm Z jog reaches the driver socket as 320 steps upward. In a 20 second pretend cut, the torch follows the plate to within 0.3 mm |
+| `--estop` | Asks you to press the E-stop with the torch on, and checks that the loop opens |
+
+**With `--fluidnc` the motors move:** Z up 2 mm and back, then X 150 mm and back, with a 10 mm Z raise after the cut. Opening the THC board's serial port can restart it, which is fine on the bench.
+
+The script has only been run against the emulated fake cutter, never against real boards, FluidNC or the THC board. The emulator has no step counters, no PWM and no pins, so **the fake cutter's voltage output, step counting and contacts are untested until there is a real board.**
 
 ## Known weak spots
 

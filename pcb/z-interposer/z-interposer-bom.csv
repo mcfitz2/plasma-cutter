@@ -6,6 +6,7 @@ DRIVER SIGNAL ROW,J3,PinSocket_1x08_P2.54mm_Vertical,C46595973,"1x8 socket, on t
 DRIVER POWER ROW,J4,PinSocket_1x08_P2.54mm_Vertical,C46595973,"1x8 socket, on the top side",hand-solder
 RIBBON,J5,PinHeader_1x09_P2.54mm_Vertical,C2895846,"1x9 pin header, cut from a 40-pin strip",hand-solder
 X/Y STEP TAPS,J6,PinHeader_1x03_P2.54mm_Vertical,C2895846,"1x3 pin header, cut from a 40-pin strip",hand-solder
+DRIVER STEP/DIR TAP,J7,PinHeader_1x03_P2.54mm_Vertical,C2895846,"1x3 pin header, cut from a 40-pin strip",hand-solder
 10k,R1,R_0805_2012Metric,C17414,10k 0805,hand-solder
 47k,"R2,R3",R_0805_2012Metric,C17713,47k 0805,hand-solder
 1k,R4,R_0805_2012Metric,C17513,1k 0805,hand-solder

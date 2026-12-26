@@ -14,7 +14,8 @@ Nothing has been built, ordered or wired.
 | FluidNC settings | Written; pass the simulation in CI, never run on the real controller |
 | Cutter board, rev G | Schematic and layout finished, checks pass, not ordered |
 | THC board, rev F | Same |
-| Z interposer, rev E | Same; bare board, all hand-soldered |
+| Z interposer, rev F | Same; bare board, all hand-soldered. Rev F adds J7, a tap for the bench test |
+| Fake cutter board, rev A | Bench fixture that stands in for the plasma cutter. Schematic and layout finished, checks pass, not ordered. Its firmware starts on an emulated chip; the laptop test script has only been run against that |
 | Cutter board box | Modeled in Fusion, not printed |
 | Pico firmware | Written in Rust; passes on an emulated chip, never run on a real one. See [thc-firmware/README.md](../thc-firmware/README.md) |
 | ESP32 firmware | Written in Rust; the height control passes on a simulated machine and the program starts on an emulated chip. Never run on a real one. The Wi-Fi setup page is not written; settings go over USB |
@@ -45,12 +46,13 @@ Most of this waits on measuring real parts. Don't cut, print or order the affect
 ## What to do next: the height control boards
 
 1. **Order the boards.** First:
-   - Look over all three in KiCad.
+   - Look over all four in KiCad.
    - Check stock again. Every part now has an order number; the hand-soldered ones are listed in [pcb/README.md](../pcb/README.md#parts-to-solder-by-hand).
    - Download `factory-files` from the latest Circuit boards run on GitHub. Nobody has opened these files yet, so check the Gerbers in a viewer, and check part rotations in JLCPCB's preview.
 2. **Check the ESP32 dev board:** `espflash board-info` must show chip revision 3.0 or newer. Then load the firmware and go through the checks in [thc-firmware/README.md](../thc-firmware/README.md#settings).
 3. **Bench test the first cutter board** before soldering the Pico on. `+5V_ISO` should be 4.5 to 5.5 V. Some small parts sit under the Pico and can't be reached afterward.
-4. **Print the box** in ASA. Measure the real heat-set inserts first: the model uses a stand-in shape and 4.0 mm holes.
+4. **Bench test the whole chain with the fake cutter** before connecting the plasma cutter: [wiring](../pcb/README.md#bench-testing-the-whole-chain-with-the-fake-cutter), then the [laptop test](../thc-firmware/README.md#the-fake-cutter). It needs a second ESP32 dev board.
+5. **Print the box** in ASA. Measure the real heat-set inserts first: the model uses a stand-in shape and 4.0 mm holes.
 
 The design doc's open items list the real-world measurements still needed. For these boards the main ones are the pinouts of the cutter's 2-pin and 4-pin ports, and whether the cutter's foot face is flat and clear where the box is taped.
 
@@ -99,6 +101,8 @@ The boards:
 - The voltage scale (about 123 to 1). Calibrate it against a meter.
 - The size of the plasma cutter in CAD, which was estimated from photos.
 - Clearance between the interposer and the 6-Pack capacitor behind the Z socket. In the model, one solder tail touches it by about 0.4 mm, so trim the tails flush.
+- Clearance around the interposer's J7 header, added in rev F at the left edge beside the Z driver socket. It is not in the Fusion model or the STEP files, which still show rev E. It can be left off.
+- The fake cutter: its voltage output (about 5% by calculation), its step counting, and the two back-to-back optocouplers that act as the arc OK contact. Each sees 5 V the wrong way round while the other conducts; the LTV-817's limit is 6 V, taken from memory, so check the datasheet.
 
 ## FluidNC settings and their tests
 
@@ -124,7 +128,7 @@ The boards:
 
 ## CAD files
 
-Board models are on the Mac in `~/Documents/THC boards 3D/`. The current ones are **THC cutter board rev G with test pins**, **THC board rev F** and **Z interposer rev E**. Older revisions there can be ignored.
+Board models are on the Mac in `~/Documents/THC boards 3D/`. The current ones are **THC cutter board rev G with test pins**, **THC board rev F** and **Z interposer rev E**. The interposer board is now rev F; its model has not been exported, so J7 is missing from it. There is no model of the fake cutter. Older revisions there can be ignored.
 
 The only cut file so far is `Y carriage plate 5052 0.187in rev2.dxf`, in `~/Pictures/plasma-cutter-screenshots/`. Compare it with the model before using it. That folder also has pictures from the whole design; many show older versions.
 
@@ -175,7 +179,7 @@ Export with `kicad-cli pcb export step --subst-models --user-origin 100x100mm`. 
 
 - `generator/boards.py` is the source for the schematics, connection lists and parts lists. If you edit a schematic in KiCad, change the script to match, or CI fails.
 - Running `boards.py` resets the project files and their design rules. That is how the interposer once lost its rules. Lay out every board again afterward, or restore the `.kicad_pro` files from git.
-- Routing is automatic except the arc divider and the measuring line, and can differ from run to run. Always rerun the checks.
+- Routing is automatic except the arc divider and the measuring line, and can differ from run to run. Always rerun the checks. The fake cutter is routed entirely by its script. Freerouting was not available when the interposer's J7 was added, so `interposer.py pcb add-tap` added it to the routed rev E layout by hand; a full re-route would also work.
 - The part overlaps in `ALLOWED_OVERLAPS` are intentional.
 - Silkscreen warnings were never cleaned up.
 

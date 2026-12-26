@@ -1,4 +1,4 @@
-"""The three torch-height-control boards, as netlists drawn by ksch.Sch."""
+"""The torch-height-control boards and their bench test fixture, as netlists drawn by ksch.Sch."""
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from ksch import Sch
@@ -262,12 +262,94 @@ def z_interposer():
           'Connector_PinHeader_2.54mm:PinHeader_1x09_P2.54mm_Vertical', lcsc=STRIP, hand=True, mpn='1x9 pin header, cut from a 40-pin strip')
     s.add('Connector_Generic:Conn_01x03', 'J6', 'X/Y STEP TAPS', {'1': 'X_STEP', '2': 'Y_STEP', '3': 'GND'},
           'Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical', lcsc=STRIP, hand=True, mpn='1x3 pin header, cut from a 40-pin strip')
+    # what the driver really gets, after the switch: the fake cutter counts these on the bench
+    s.add('Connector_Generic:Conn_01x03', 'J7', 'DRIVER STEP/DIR TAP', {'1': 'GND', '2': 'DRV_STEP', '3': 'DRV_DIR'},
+          'Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical', lcsc=STRIP, hand=True, mpn='1x3 pin header, cut from a 40-pin strip')
+    s.end_block()
+    return s
+
+
+def fake_cutter():
+    """Bench fixture that stands in for the plasma cutter. Hand-soldered, in the 0805 parts the interposer already uses."""
+    s = B('fake-cutter', 'Fake cutter: bench fixture that stands in for the plasma cutter', date='2026-12-26')
+    s.column('a', 15, 128); s.column('b', 149, 128)
+    R = {'1k': 'C17513', '10k': 'C17414', '330R': 'C17630'}
+
+    def r(ref, val, a, b):
+        s.add('Device:R', ref, val, {'1': a, '2': b}, 'Resistor_SMD:R_0805_2012Metric', R[val], rot=90, hand=True, mpn=f'{val} 0805')
+
+    def c(ref, a, b):
+        s.add('Device:C', ref, '100n', {'1': a, '2': b}, 'Capacitor_SMD:C_0805_2012Metric', 'C49678', rot=90, hand=True, mpn='100 nF 0805')
+
+    def led(ref, name, a, k):
+        s.add('Device:LED', ref, name, {'A': a, 'K': k}, 'LED_SMD:LED_0805_2012Metric', 'C84256', rot=180, hand=True, mpn='NCD0805R1, red 0805 LED')
+
+    def opto(ref, a, k, col, em):
+        s.add('Isolator:LTV-817S', ref, 'LTV-817S', {'1': a, '2': k, '3': em, '4': col},
+              'Package_DIP:SMDIP-4_W9.53mm_Clearance8mm', 'C109227', hand=True, mpn='LTV-817S-TA1-C')
+
+    hdr = lambda n: f'Connector_PinHeader_2.54mm:PinHeader_1x{n:02d}_P2.54mm_Vertical'
+
+    s.block('Cutter 4-pin port, faked', 'a',
+            'Wire J1 terminal n to cutter board J4 terminal n. BENCH ONLY: the plasma cutter must be unplugged from the cutter board.')
+    s.add('Connector:Screw_Terminal_01x04', 'J1', 'TO CUTTER BOARD J4', {'1': 'TS_A', '2': 'GND', '3': 'AOK_A', '4': 'AOK_B'},
+          'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4_1x04_P5.00mm_Horizontal', 'C2931152', hand=True,
+          mpn='WJ126V-5.0-04P-14-00A, 4-way 5.0 mm screw terminal')
+    s.end_block()
+
+    s.block('Torch start: senses the loop like the cutter does', 'a',
+            'A closed loop pulls TS_A low and lights D1 with no help from the firmware, so D1 shows the E-stop opening the loop.')
+    r('R6', '1k', 'TS_SENSE', 'TS_A'); r('R7', '10k', '+3V3', 'TS_A'); r('R8', '330R', '+3V3', 'LED_TS_A')
+    led('D1', 'TORCH', 'LED_TS_A', 'TS_A')
+    s.end_block()
+
+    s.block('Arc OK: closes the loop like a relay contact', 'a',
+            'Two optocouplers back to back, so it conducts either way round. The THC board feeds the loop from 5 V.')
+    r('R9', '330R', 'AOK_DRV', 'O1A'); r('R10', '330R', 'AOK_DRV', 'O2A')
+    opto('U1', 'O1A', 'GND', 'AOK_A', 'AOK_B'); opto('U2', 'O2A', 'GND', 'AOK_B', 'AOK_A')
+    s.newrow()
+    r('R11', '330R', 'AOK_DRV', 'LED_AOK_A'); led('D2', 'ARC OK', 'LED_AOK_A', 'GND')
+    s.end_block()
+
+    s.block('Fake arc voltage', 'a',
+            'Filtered PWM into cutter board TP1 (signal) and TP2 (ground). With the 8.2k there, full scale is 2.42 V: reads as 297 V.')
+    r('R3', '1k', 'PWM', 'FLT1'); c('C1', 'FLT1', 'GND'); r('R4', '1k', 'FLT1', 'FLT2'); c('C2', 'FLT2', 'GND'); r('R5', '1k', 'FLT2', 'ARC_SIG')
+    s.add('Connector_Generic:Conn_01x02', 'J2', 'FAKE ARC VOLTAGE OUT', {'1': 'ARC_SIG', '2': 'GND'}, hdr(2), STRIP, hand=True,
+          mpn='1x2 pin header, cut from a 40-pin strip')
+    s.end_block()
+
+    s.block('Z step and direction in', 'b', 'From interposer J7, pin 1 to pin 1. Counted to know where the pretend torch is.')
+    s.add('Connector_Generic:Conn_01x03', 'J3', 'Z STEP/DIR IN', {'1': 'GND', '2': 'STEP_IN', '3': 'DIR_IN'}, hdr(3), STRIP, hand=True,
+          mpn='1x3 pin header, cut from a 40-pin strip')
+    r('R1', '1k', 'STEP_IN', 'STEP'); r('R2', '1k', 'DIR_IN', 'DIR')
+    s.end_block()
+
+    s.block('Encoder in (optional)', 'b', 'Quadrature A and B, for checking that a motor really turned. The ESP32 pulls both up to 3.3 V.')
+    s.add('Connector_Generic:Conn_01x05', 'J4', 'ENCODER (optional)',
+          {'1': '+5V', '2': '+3V3', '3': 'GND', '4': 'ENC_A_IN', '5': 'ENC_B_IN'}, hdr(5), STRIP, hand=True,
+          mpn='1x5 pin header, cut from a 40-pin strip')
+    r('R13', '1k', 'ENC_A', 'ENC_A_IN'); r('R14', '1k', 'ENC_B', 'ENC_B_IN')
+    s.end_block()
+
+    s.block('ESP32 dev board, 38-pin DevKitC', 'b',
+            'Same pin order and socket rows as the THC board. Powered from its own USB socket, which also carries the commands.')
+    left = {str(i): None for i in range(1, 20)}
+    left.update({'1': '+3V3', '5': 'DIR', '6': 'STEP', '9': 'PWM', '10': 'TS_SENSE', '11': 'AOK_DRV', '14': 'GND', '19': '+5V'})
+    right = {str(i): None for i in range(1, 20)}
+    right.update({'1': 'GND', '7': 'GND', '8': 'ENC_A', '9': 'ENC_B', '11': 'LED_ST'})
+    skt = dict(fp='Connector_PinSocket_2.54mm:PinSocket_1x19_P2.54mm_Vertical', lcsc=SOCKET19, hand=True, mpn='1x19 socket (fit one row per side)')
+    s.add('Connector_Generic:Conn_01x19', 'J5', 'DEVKIT LEFT', left, **skt)
+    s.add('Connector_Generic:Conn_01x19', 'J6', 'LEFT, NARROW BOARD', left, **skt)
+    s.add('Connector_Generic:Conn_01x19', 'J7', 'DEVKIT RIGHT', right, **skt)
+    s.newrow()
+    r('R12', '1k', 'LED_ST', 'LED_ST_A'); led('D3', 'STATUS', 'LED_ST_A', 'GND')
+    s.flag('+3V3', '+5V', 'GND')
     s.end_block()
     return s
 
 
 if __name__ == '__main__':
     out = sys.argv[1]
-    for f in (cutter_board, thc_board, z_interposer):
+    for f in (cutter_board, thc_board, z_interposer, fake_cutter):
         s = f()
         print(s.name, s.write(f'{out}/{s.name}'), len([p for p in s.parts if not p.ref.startswith('#')]), 'parts', len(s.netpins), 'nets', 'rule findings:', s.erc)

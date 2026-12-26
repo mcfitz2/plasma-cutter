@@ -1,0 +1,16 @@
+Comment,Designator,Footprint,LCSC,MPN,Assembly
+100n,"C1,C2",C_0805_2012Metric,C49678,100 nF 0805,hand-solder
+TORCH,D1,LED_0805_2012Metric,C84256,"NCD0805R1, red 0805 LED",hand-solder
+ARC OK,D2,LED_0805_2012Metric,C84256,"NCD0805R1, red 0805 LED",hand-solder
+STATUS,D3,LED_0805_2012Metric,C84256,"NCD0805R1, red 0805 LED",hand-solder
+TO CUTTER BOARD J4,J1,"TerminalBlock_Phoenix_MKDS-1,5-4_1x04_P5.00mm_Horizontal",C2931152,"WJ126V-5.0-04P-14-00A, 4-way 5.0 mm screw terminal",hand-solder
+FAKE ARC VOLTAGE OUT,J2,PinHeader_1x02_P2.54mm_Vertical,C2895846,"1x2 pin header, cut from a 40-pin strip",hand-solder
+Z STEP/DIR IN,J3,PinHeader_1x03_P2.54mm_Vertical,C2895846,"1x3 pin header, cut from a 40-pin strip",hand-solder
+ENCODER (optional),J4,PinHeader_1x05_P2.54mm_Vertical,C2895846,"1x5 pin header, cut from a 40-pin strip",hand-solder
+DEVKIT LEFT,J5,PinSocket_1x19_P2.54mm_Vertical,C46595981,1x19 socket (fit one row per side),hand-solder
+"LEFT, NARROW BOARD",J6,PinSocket_1x19_P2.54mm_Vertical,C46595981,1x19 socket (fit one row per side),hand-solder
+DEVKIT RIGHT,J7,PinSocket_1x19_P2.54mm_Vertical,C46595981,1x19 socket (fit one row per side),hand-solder
+1k,"R1,R2,R3,R4,R5,R6,R12,R13,R14",R_0805_2012Metric,C17513,1k 0805,hand-solder
+10k,R7,R_0805_2012Metric,C17414,10k 0805,hand-solder
+330R,"R8,R9,R10,R11",R_0805_2012Metric,C17630,330R 0805,hand-solder
+LTV-817S,"U1,U2",SMDIP-4_W9.53mm_Clearance8mm,C109227,LTV-817S-TA1-C,hand-solder

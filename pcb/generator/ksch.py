@@ -52,7 +52,7 @@ class Part:
 
 class Sch:
     def __init__(self, name, title, rev='A', date='2026-12-24', company='Fold-away plasma cutter THC'):
-        self.name, self.title, self.rev, self.date, self.company = name, title, {'cutter-board': 'G', 'thc-board': 'F', 'z-interposer': 'E'}.get(name, rev), date, company
+        self.name, self.title, self.rev, self.date, self.company = name, title, {'cutter-board': 'G', 'thc-board': 'F', 'z-interposer': 'F'}.get(name, rev), date, company
         self.root = uid()
         self.libsyms = {}
         self.items = []

@@ -70,5 +70,11 @@
   "value": "X/Y STEP TAPS",
   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
   "dnp": false
+ },
+ {
+  "ref": "J7",
+  "value": "DRIVER STEP/DIR TAP",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+  "dnp": false
  }
 ]

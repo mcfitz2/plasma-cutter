@@ -10,11 +10,12 @@ Any error fails, except the part overlaps listed in ALLOWED_OVERLAPS. Warnings a
 import json, pathlib, re, shutil, subprocess, sys, tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
-BOARDS = ('cutter-board', 'thc-board', 'z-interposer')
+BOARDS = ('cutter-board', 'thc-board', 'z-interposer', 'fake-cutter')
 
 # Parts that overlap on purpose. Anything else that overlaps fails.
 ALLOWED_OVERLAPS = {
     'thc-board': {frozenset(('J8', 'J9'))},                 # two socket rows; only one is fitted
+    'fake-cutter': {frozenset(('J5', 'J6'))},               # the same two socket rows; only one is fitted
     'z-interposer': {frozenset((r, 'J2')) for r in ('R3', 'R4', 'U1')},   # low parts under a header row, soldered first
 }
 

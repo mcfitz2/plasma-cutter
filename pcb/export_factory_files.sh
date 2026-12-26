@@ -4,7 +4,7 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 out=$1
-for b in cutter-board thc-board z-interposer; do
+for b in cutter-board thc-board z-interposer fake-cutter; do
   d=$out/$b
   mkdir -p "$d/gerbers"
   kicad-cli pcb export gerbers -l F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts -o "$d/gerbers/" "$here/$b/$b.kicad_pcb"

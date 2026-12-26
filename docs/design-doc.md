@@ -500,12 +500,13 @@ The board only moves Z while the arc is on and height control is enabled. The st
 
 The board is drawn in KiCad and laid out for JLCPCB’s lowest-cost options.
 
-- All three boards are two layers, each well under 100 × 100 mm, on JLCPCB’s standard stackup and design rules, and ordered together.
+- All three boards and the bench fixture are two layers, each well under 100 × 100 mm, on JLCPCB’s standard stackup and design rules, and ordered together.
 - Surface-mount parts on one side only, assembled by JLCPCB. Every JLCPCB-placed part is on its basic or no-fee preferred list, so neither assembled board carries an extended-part fee.
 - Pin headers, sockets, screw terminals, the isolated supply, the fuse and the two processor boards are hand-soldered. The Z interposer is hand-soldered throughout, in 0805 parts, because its six small parts do not justify an assembly fee.
 - On the cutter board, the divider and processor sit on the arc side of an isolation barrier. At least 6 mm of bare board separates the two sides. Only power and data cross it.
 - The cutter board lives in a printed ASA box, 98 × 64 × 28 mm, held to the cutter’s foot face with VHB tape. Both cutter cables enter on one side and the Cat5 leaves on the other. The 2-way terminal block carries arc voltage, so never swap it with the 4-way one.
 - The cutter board has four test points for the bench, used only with the cutter unplugged. TP1 and TP2 take a 0 to 2.5 V signal generator in place of the divided arc voltage; TP3 and TP4 show the serial data on a scope. The steps are in the [board README](../pcb/README.md).
+- A fourth board, the fake cutter, tests the whole chain on the bench with no arc. Its own ESP32 watches the torch start loop, closes the arc OK contact, feeds a pretend arc voltage into TP1 and TP2, and counts the Z steps at a 3-pin header on the interposer (J7), so the pretend voltage follows the torch height. A laptop script runs FluidNC and checks each link, up to a pretend cut over a plate that waves up and down. It joins both sides of the isolation barrier, so it is used only with the plasma cutter unplugged from the cutter board. Wiring and steps are in the board README; the firmware and script are in thc-firmware.
 - The 6-pack’s Vcc jumper stays at 3.3 V, so the interposer’s switch runs at the ESP32’s level.
 
 | Board | Function | Part | Notes |
@@ -556,7 +557,8 @@ All three boards are drawn and laid out as KiCad projects, which are in [pcb/](.
 | --- | --- | --- |
 | Cutter board (rev G) | 91 × 57 mm | Four M3×25 screws (91290A125) clamp the board between the box’s base and cap, into heat-set inserts |
 | THC board (rev F) | 44.5 × 72.5 mm | Plugs into module socket 4 and screws to the slot 4 post of the 6-pack’s printed support strip |
-| Z interposer (rev E) | 22.6 × 29.6 mm | Held by the Z driver socket |
+| Z interposer (rev F) | 22.6 × 29.6 mm | Held by the Z driver socket |
+| Fake cutter (rev A), bench only | 69.5 × 62 mm | Four M3 holes; loose on the bench |
 
 In the Fusion model the THC board sits 8 mm from the enclosure’s top wall. One of the 6-pack’s corner screws is under it, so the 6-pack is mounted first.
 
@@ -576,6 +578,7 @@ The dev board takes 5 V from the 6-pack through a diode, so a USB cable on it ca
 - [ ] 6-pack: read the board version and confirm the Vcc jumper is at 3.3 V
 - [ ] Enclosure: add a cable entry (keystone jack) for the Cat5 cable to the cutter board
 - [ ] Interposer: trim the cable header’s solder tails flush. In the model one dips about 0.4 mm into the capacitor behind the Z socket
+- [ ] Interposer: check that the J7 header added in rev F clears its neighbours on the 6-pack. It is not in the 3D model, and it can be left off: only the bench test uses it
 - [x] Pico firmware: written in Rust, tested on an emulated chip, not yet on a real one
 - [x] ESP32 firmware: written in Rust, tested on a simulated machine and an emulated chip, not yet on a real one
 - [ ] ESP32 firmware: Wi-Fi setup page. Until then, settings go over USB

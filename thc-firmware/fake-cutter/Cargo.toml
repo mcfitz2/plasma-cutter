@@ -1,0 +1,30 @@
+[package]
+name = "fake-cutter"
+description = "ESP32 firmware for the bench fixture that stands in for the plasma cutter"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+[dependencies]
+cutter-model = { path = "../cutter-model" }
+height-control = { path = "../height-control" }
+esp-bootloader-esp-idf = { version = "0.7", features = ["esp32"] }
+esp-hal = { version = "~1.3.0", features = ["esp32", "unstable"] }
+esp-println = { version = "0.19", default-features = false, features = ["esp32", "uart", "critical-section"] }
+heapless = "0.9"
+
+[profile.dev]
+opt-level = "s"
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+debug = 2
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

@@ -35,6 +35,12 @@ jobs:
           cargo fmt --check
           cargo clippy --locked --all-targets -- -D warnings
           cargo test --locked
+      - name: Pretend cutter for the bench fixture
+        working-directory: thc-firmware/cutter-model
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
       - name: Pico firmware
         working-directory: thc-firmware/cutter-board
         run: |
@@ -69,6 +75,12 @@ jobs:
           cargo fmt --check
           cargo clippy --locked --release -- -D warnings
           cargo build --locked --release
+      - name: Fake cutter firmware
+        working-directory: thc-firmware/fake-cutter
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --release -- -D warnings
+          cargo build --locked --release
       - name: Install the emulator
         run: |
           sudo apt-get update
@@ -82,4 +94,7 @@ jobs:
           echo "$PWD" >> "$GITHUB_PATH"
       - name: Run it on an emulated ESP32
         working-directory: thc-firmware/thc-board
+        run: python3 sim/run.py "$RUNNER_TEMP/tools/qemu/bin/qemu-system-xtensa"
+      - name: Run the fake cutter on an emulated ESP32
+        working-directory: thc-firmware/fake-cutter
         run: python3 sim/run.py "$RUNNER_TEMP/tools/qemu/bin/qemu-system-xtensa"

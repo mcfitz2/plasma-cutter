@@ -1,0 +1,170 @@
+[
+ {
+  "ref": "J1",
+  "value": "TO CUTTER BOARD J4",
+  "fp": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4_1x04_P5.00mm_Horizontal",
+  "dnp": false
+ },
+ {
+  "ref": "R6",
+  "value": "1k",
+  "fp": "Resistor_SMD:R_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R7",
+  "value": "10k",
+  "fp": "Resistor_SMD:R_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R8",
+  "value": "330R",
+  "fp": "Resistor_SMD:R_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "D1",
+  "value": "TORCH",
+  "fp": "LED_SMD:LED_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R9",
+  "value": "330R",
+  "fp": "Resistor_SMD:R_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R10",
+  "value": "330R",
+  "fp": "Resistor_SMD:R_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "U1",
+  "value": "LTV-817S",
+  "fp": "Package_DIP:SMDIP-4_W9.53mm_Clearance8mm",
+  "dnp": false
+ },
+ {
+  "ref": "U2",
+  "value": "LTV-817S",
+  "fp": "Package_DIP:SMDIP-4_W9.53mm_Clearance8mm",
+  "dnp": false
+ },
+ {
+  "ref": "R11",
+  "value": "330R",
+  "fp": "Resistor_SMD:R_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "D2",
+  "value": "ARC OK",
+  "fp": "LED_SMD:LED_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R3",
+  "value": "1k",
+  "fp": "Resistor_SMD:R_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "C1",
+  "value": "100n",
+  "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R4",
+  "value": "1k",
+  "fp": "Resistor_SMD:R_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "C2",
+  "value": "100n",
+  "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R5",
+  "value": "1k",
+  "fp": "Resistor_SMD:R_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "J2",
+  "value": "FAKE ARC VOLTAGE OUT",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+  "dnp": false
+ },
+ {
+  "ref": "J3",
+  "value": "Z STEP/DIR IN",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+  "dnp": false
+ },
+ {
+  "ref": "R1",
+  "value": "1k",
+  "fp": "Resistor_SMD:R_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R2",
+  "value": "1k",
+  "fp": "Resistor_SMD:R_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "J4",
+  "value": "ENCODER (optional)",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
+  "dnp": false
+ },
+ {
+  "ref": "R13",
+  "value": "1k",
+  "fp": "Resistor_SMD:R_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "R14",
+  "value": "1k",
+  "fp": "Resistor_SMD:R_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "J5",
+  "value": "DEVKIT LEFT",
+  "fp": "Connector_PinSocket_2.54mm:PinSocket_1x19_P2.54mm_Vertical",
+  "dnp": false
+ },
+ {
+  "ref": "J6",
+  "value": "LEFT, NARROW BOARD",
+  "fp": "Connector_PinSocket_2.54mm:PinSocket_1x19_P2.54mm_Vertical",
+  "dnp": false
+ },
+ {
+  "ref": "J7",
+  "value": "DEVKIT RIGHT",
+  "fp": "Connector_PinSocket_2.54mm:PinSocket_1x19_P2.54mm_Vertical",
+  "dnp": false
+ },
+ {
+  "ref": "R12",
+  "value": "1k",
+  "fp": "Resistor_SMD:R_0805_2012Metric",
+  "dnp": false
+ },
+ {
+  "ref": "D3",
+  "value": "STATUS",
+  "fp": "LED_SMD:LED_0805_2012Metric",
+  "dnp": false
+ }
+]

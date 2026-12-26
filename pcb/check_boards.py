@@ -3,7 +3,7 @@
 
 Needs KiCad 7 with its Python module, and shapely (Ubuntu 24.04: apt install kicad python3-shapely).
 
-    python3 pcb/check_boards.py              check the three boards
+    python3 pcb/check_boards.py              check the boards
     python3 pcb/check_boards.py --self-test  break copies on purpose and make sure each check notices
 """
 import collections, csv, json, pathlib, re, shutil, subprocess, sys, tempfile
